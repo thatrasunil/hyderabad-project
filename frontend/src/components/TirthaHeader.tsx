@@ -27,7 +27,7 @@ export const TirthaHeader: React.FC<TirthaHeaderProps> = ({
   };
 
   return (
-    <header className="w-full bg-transparent pt-1 pb-2 px-4 flex items-center justify-between select-none z-10">
+    <header className="w-full bg-transparent pt-6 sm:pt-7 pb-2.5 px-4 flex items-center justify-between select-none z-10">
       {/* Left Menu Button */}
       <button
         onClick={onOpenMenu}

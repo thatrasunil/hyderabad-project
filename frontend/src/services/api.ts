@@ -5,6 +5,20 @@ const API_BASE_URL = typeof window !== "undefined"
   ? (process.env.NEXT_PUBLIC_API_URL || "")
   : (process.env.INTERNAL_API_URL || "http://127.0.0.1:8000");
 
+// Helper to prevent requests from hanging indefinitely on mobile network
+const FETCH_TIMEOUT_MS = 2500;
+
+async function quickFetch(url: string, options?: RequestInit): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+  try {
+    const res = await fetch(url, { ...options, signal: controller.signal });
+    return res;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export const FALLBACK_TEMPLES: TempleItem[] = [
   {
     id: "tirumala-balaji",
@@ -235,7 +249,7 @@ export const FALLBACK_CABS: CabItem[] = [
 export async function fetchNearbyTemples(query?: string): Promise<TempleItem[]> {
   try {
     const url = query ? `${API_BASE_URL}/api/temples/nearby?q=${encodeURIComponent(query)}` : `${API_BASE_URL}/api/temples/nearby`;
-    const res = await fetch(url);
+    const res = await quickFetch(url);
     if (!res.ok) throw new Error("API call failed");
     return await res.json();
   } catch {
@@ -250,7 +264,7 @@ export async function fetchNearbyTemples(query?: string): Promise<TempleItem[]> 
 export async function fetchSevas(templeId?: string): Promise<SevaItem[]> {
   try {
     const url = templeId ? `${API_BASE_URL}/api/sevas?temple_id=${templeId}` : `${API_BASE_URL}/api/sevas`;
-    const res = await fetch(url);
+    const res = await quickFetch(url);
     if (!res.ok) throw new Error("API call failed");
     return await res.json();
   } catch {
@@ -266,7 +280,7 @@ export async function fetchStays(templeId?: string, stayType?: string): Promise<
     const params = new URLSearchParams();
     if (templeId) params.append("temple_id", templeId);
     if (stayType) params.append("stay_type", stayType);
-    const res = await fetch(`${API_BASE_URL}/api/stays?${params.toString()}`);
+    const res = await quickFetch(`${API_BASE_URL}/api/stays?${params.toString()}`);
     if (!res.ok) throw new Error("API call failed");
     return await res.json();
   } catch {
@@ -279,7 +293,7 @@ export async function fetchStays(templeId?: string, stayType?: string): Promise<
 
 export async function fetchCabs(): Promise<CabItem[]> {
   try {
-    const res = await fetch(`${API_BASE_URL}/api/cabs`);
+    const res = await quickFetch(`${API_BASE_URL}/api/cabs`);
     if (!res.ok) throw new Error("API call failed");
     return await res.json();
   } catch {
@@ -289,7 +303,7 @@ export async function fetchCabs(): Promise<CabItem[]> {
 
 export async function fetchCrowdStatus(templeId: string): Promise<CrowdUpdate> {
   try {
-    const res = await fetch(`${API_BASE_URL}/api/crowd/${templeId}`);
+    const res = await quickFetch(`${API_BASE_URL}/api/crowd/${templeId}`);
     if (!res.ok) throw new Error("API call failed");
     return await res.json();
   } catch {
@@ -314,7 +328,7 @@ export async function bookPilgrimService(data: {
   persons_count: number;
 }) {
   try {
-    const res = await fetch(`${API_BASE_URL}/api/book`, {
+    const res = await quickFetch(`${API_BASE_URL}/api/book`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),

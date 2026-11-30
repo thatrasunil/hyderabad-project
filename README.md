@@ -43,16 +43,41 @@ Built using **Next.js (App Router, Tailwind CSS, TypeScript)** and **Python (Fas
 
 ## 🚀 How to Run
 
-### 1. Start Python FastAPI Backend
+### Option 1: Automated Script (PowerShell)
+From the project root:
 ```powershell
-cd d:\Hyderabad
-.\backend\venv\Scripts\python -m uvicorn main:app --reload --port 8000 --app-dir backend
+.\start.ps1
 ```
-API Documentation will be available at: `http://localhost:8000/docs`
 
-### 2. Start Next.js Frontend
+---
+
+### Option 2: Run Manually in Two Terminals
+
+#### Terminal 1: Python FastAPI Backend
 ```powershell
-cd d:\Hyderabad\frontend
-npm run dev
+cd backend
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python -m uvicorn main:app --reload --port 8000
 ```
-Frontend web app will be available at: `http://localhost:3000`
+- API Docs: [http://localhost:8000/docs](http://localhost:8000/docs)
+
+#### Terminal 2: Next.js Frontend
+```powershell
+cd frontend
+npm install
+npm run build      # Optional: Builds optimized production bundle
+npm run start      # High-performance server (or `npm run dev` for hot-reloading)
+```
+- **Laptop Web App**: [http://localhost:3000](http://localhost:3000)
+- **Phone (Same Wi-Fi)**: `http://<YOUR_WIFI_IP>:3000` (printed automatically when starting)
+
+---
+
+## 📚 Project Documentation
+
+- 📋 **[rules.md](rules.md)** — Agent operating rules (permission checks, expectation setting, modularity).
+- 🧠 **[context.md](context.md)** — Single source of truth & project memory across sessions.
+- 🎨 **[design.md](design.md)** — Design system, color palettes (terracotta, saffron, gold), and typography.
+- 🏗️ **[architecture.md](architecture.md)** — System architecture, visual flowcharts, component tree & networking.

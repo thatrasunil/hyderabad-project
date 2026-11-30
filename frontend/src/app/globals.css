@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-parchment: #fbf7f0;
+    --bg-card: #ffffff;
+    --border-sand: #f0e6d6;
+    --brand-terracotta: #c84411;
+    --brand-saffron: #e67319;
+    --brand-amber: #f59e0b;
+    --brand-gold: #d97706;
+    --text-primary: #291e14;
+    --text-secondary: #6e5e52;
+    --text-muted: #96867a;
+    --badge-open-bg: #eaf8ef;
+    --badge-open-text: #1b8344;
+    --badge-open-border: #bfe7cb;
+    --cab-blue: #2848c4;
+    --cab-blue-bg: #f3f6ff;
+  }
+}
+
+body {
+  background-color: #1a1410;
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Elegant serif font for sacred titles */
+.font-sacred {
+  font-family: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+/* Soft temple shadow */
+.shadow-temple {
+  box-shadow: 0 4px 20px -2px rgba(184, 90, 20, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
+}
+
+.shadow-card-subtle {
+  box-shadow: 0 2px 8px -2px rgba(130, 80, 30, 0.06);
+}
+
+/* Hide scrollbars for slick mobile carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Animated Diya flame flicker */
+@keyframes flame-glow {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+    filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.8));
+  }
+  50% {
+    transform: scale(1.08) rotate(1.5deg);
+    filter: drop-shadow(0 0 10px rgba(234, 88, 12, 0.9));
+  }
+}
+
+.animate-flame {
+  animation: flame-glow 1.8s infinite ease-in-out;
+}
+
+/* Subtle float animation for flower petals */
+@keyframes petal-fall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(220px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.animate-petal {
+  animation: petal-fall 3s linear infinite;
+}

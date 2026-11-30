@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+*/node_modules/
+backend/venv/
+venv/
+.venv/
+__pycache__/
+*/__pycache__/
+*.pyc
+
+# Next.js build
+.next/
+*/.next/
+out/
+build/
+*.tsbuildinfo
+
+# Misc & Environment
+.env*
+!.env.example
+.DS_Store
+Thumbs.db
+*.log

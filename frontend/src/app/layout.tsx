@@ -13,7 +13,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="h-full antialiased" suppressHydrationWarning>
-      <body className="min-h-full flex flex-col font-sans bg-[#241a15]" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col font-sans bg-[#241a15] md:bg-[#FAF7F2]" suppressHydrationWarning>
         {children}
       </body>
     </html>

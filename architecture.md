@@ -143,27 +143,27 @@ flowchart TD
 
 ```text
 app/page.tsx (PageCoordinator)
- ├── state: activeTab, searchQuery, isMockupMode, darshanTemple, selectedSeva
+ ├── state: activeTab, searchQuery, isMockupMode, isSidebarCollapsed, userCoords, darshanTemple, selectedSeva
  │
- └── MobileFrame.tsx (Device Chassis / Responsive Wrapper)
-      ├── TirthaHeader.tsx (Menu button, Gopuram logo, Bell Chime, pt-6 safe area)
+ └── MobileFrame.tsx (iPhone 16 Pro Chassis on < md | Full-Width Desktop Shell on md+)
+      ├── DesktopSidebar.tsx (md+ collapsible nav: Home, Temples, Sevas, Stays, Cabs, Circuits, Crowd, Menu)
+      ├── DesktopHeader.tsx (md+ sticky bar: Tab Title, Global Search, GPS Status, Bell Chime)
       │
-      ├── PilgrimHero.tsx (Hero banner, Search Bar, Voice Trigger, Quick Stats)
+      ├── Mobile Home (< md): TirthaHeader, PilgrimHero, FamousTemplesCarousel, FeaturedTempleCard, SmartPilgrimCards, CabsCard
+      ├── Desktop Home (md+): DesktopHome.tsx (Sacred Dashboard, Hero Search, Carousel, Spotlight, Services, Circuits)
       │
-      ├── FamousTemplesCarousel.tsx (Horizontal snap-carousel of nearby shrines)
+      ├── TabScreens.tsx (TemplesTabScreen, SevasTabScreen, StaysTabScreen, CabsTabScreen)
+      ├── CircuitsTabScreen.tsx (Curated multi-temple Pilgrimage Circuits itineraries)
       │
-      ├── FeaturedTempleCard.tsx (Spotlight: Tirumala Balaji Temple & quick sevas)
-      │
-      ├── SmartPilgrimCards.tsx (Free Satram stay, Verified Hotels, Today's Crowd)
-      │
-      ├── CabsCard.tsx (Pilgrim cabs preview & booking trigger)
-      │
-      ├── TabScreens.tsx (Full screen views for Temples, Sevas, Stays, and Cabs)
-      │
-      └── BottomNav.tsx (Fixed bottom dock: Home, Temples, Sevas, Stays, Cabs)
+      └── BottomNav.tsx (md:hidden fixed bottom dock: Home, Temples, Sevas, Stays, Cabs)
+
+Shared Data & Services:
+ ├── data/temples_master.json (36 temples & organizations — shared with backend/temples_data.py)
+ ├── data/templesMaster.ts (Haversine distance, IST opening_status, categories, SVG fallback)
+ └── data/templeImages.ts (Wikimedia Commons URLs, licences & attribution metadata)
 
 Overlays & Modals (Mounted at Root):
- ├── VirtualDarshanModal.tsx (Sacred visual focus + Web Audio brass bell chime)
+ ├── VirtualDarshanModal.tsx (Sacred visual focus + Web Audio brass bell chime + image attribution)
  ├── CrowdModal.tsx (Vaikuntam compartment sensors & wait time breakdown)
  ├── SevaBookingModal.tsx (Pilgrim registration & booking receipt generator)
  ├── NotificationDrawer.tsx (Live temple alerts & quota release updates)
@@ -198,11 +198,12 @@ graph TD
 
 | Layer | Directory | Responsibility |
 | :--- | :--- | :--- |
-| **Containers & Frames** | `components/MobileFrame.tsx` | Enforces responsive containment (iPhone 16 Pro chassis vs full-width desktop view). |
-| **Navigation & Branding** | `components/TirthaHeader.tsx`, `components/BottomNav.tsx` | Persistent brand anchor, bell trigger, safe-area top padding, bottom tab bar. |
-| **Search & Discovery** | `components/PilgrimHero.tsx`, `components/FamousTemplesCarousel.tsx` | Multilingual text search, distance chips, horizontal snap sliders. |
-| **Domain Tab Screens** | `components/TabScreens.tsx` | Dedicated full views for Temples directory, Seva bookings, Stays (Satram vs Hotels), and Pilgrim Cabs. |
-| **Modals & Overlays** | `components/PilgrimViews.tsx`, `components/VirtualDarshanModal.tsx` | Live crowd details (Vaikuntam sensor), booking confirmation sheets, audio-visual darshan. |
+| **Containers & Frames** | `components/MobileFrame.tsx` | Enforces responsive containment (iPhone 16 Pro chassis on `< md`, full-width sidebar layout on `md+`). |
+| **Navigation & Branding** | `components/TirthaHeader.tsx`, `components/BottomNav.tsx`, `components/DesktopSidebar.tsx`, `components/DesktopHeader.tsx` | Mobile header/bottom dock + collapsible desktop sidebar, sticky global search, GPS status, and bell trigger. |
+| **Search & Discovery** | `components/PilgrimHero.tsx`, `components/FamousTemplesCarousel.tsx`, `components/DesktopHome.tsx` | Multilingual text search, distance chips, horizontal snap sliders, and desktop Sacred Dashboard. |
+| **Domain Tab Screens** | `components/TabScreens.tsx`, `components/CircuitsTabScreen.tsx` | Dedicated full views for Temples directory, Seva bookings, Stays (Satram vs Hotels), Pilgrim Cabs, and Pilgrimage Circuits. |
+| **Modals & Overlays** | `components/PilgrimViews.tsx`, `components/VirtualDarshanModal.tsx`, `components/Drawers.tsx` | Live crowd details, booking confirmation sheets, audio-visual darshan with attribution, and drawers. |
+| **Master Data & Media** | `data/temples_master.json`, `data/templesMaster.ts`, `data/templeImages.ts` | Single-source-of-truth 36-temple dataset, Haversine distance, IST opening status, and Wikimedia attribution. |
 | **Services & Fallback** | `services/api.ts` | Network fetch wrappers, request timeouts (`quickFetch`), and embedded backup datasets. |
 | **Audio Engine** | `utils/audio.ts` | Zero-dependency Web Audio oscillator synthesis replicating sacred bronze bell acoustics. |
 
@@ -247,17 +248,18 @@ If the backend does not respond within 2.5 seconds, the request gracefully abort
 
 ## 5. Backend REST API Architecture
 
-The FastAPI service in `backend/main.py` is structured around typed Pydantic models:
+The FastAPI service in `backend/main.py` (`v2.0.0`) paired with `backend/temples_data.py` is structured around typed Pydantic v2 models and `temples_master.json`:
 
 ```
 FastAPI Router
  ├── / (GET)                       -> Service health & metadata
- ├── /api/temples/nearby (GET)     -> Geo & keyword search (English, Telugu, deity, location)
- ├── /api/temples/{id} (GET)       -> Detail entity retrieval
+ ├── /api/organizations (GET)      -> Managing temple authorities & trusts
+ ├── /api/temples/nearby (GET)     -> Haversine geo-sort (lat/lon), IST status, category & multilingual/alias search (q)
+ ├── /api/temples/{id} (GET)       -> Detail entity retrieval with optional Haversine distance
  ├── /api/sevas (GET)              -> Rituals, timings, pricing & availability status
  ├── /api/stays (GET)              -> Free Satrams (Devasthanam) & Verified Hotels
  ├── /api/cabs (GET)               -> Pilgrim cabs (Sedan, Innova, Tempo) & rate cards
- ├── /api/crowd/{id} (GET)         -> Real-time compartment count & queue estimation
+ ├── /api/crowd/{id} (GET)         -> Real-time compartment count & queue estimation (or Unavailable)
  └── /api/book (POST)              -> Instant booking dispatcher & voucher generator
 ```
 

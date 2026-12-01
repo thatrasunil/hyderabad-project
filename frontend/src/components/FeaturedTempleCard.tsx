@@ -3,6 +3,7 @@
 import React from "react";
 import { Clock, Star, ChevronRight, Check } from "lucide-react";
 import { TempleItem } from "@/types";
+import { FALLBACK_TEMPLE_IMAGE } from "@/data/templesMaster";
 
 interface FeaturedTempleCardProps {
   temple: TempleItem;
@@ -26,6 +27,12 @@ export const FeaturedTempleCard: React.FC<FeaturedTempleCardProps> = ({
           <img
             src={temple.image_url}
             alt={temple.name}
+            onError={(e) => {
+              const img = e.currentTarget;
+              if (img.src !== FALLBACK_TEMPLE_IMAGE) {
+                img.src = FALLBACK_TEMPLE_IMAGE;
+              }
+            }}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           />
         </div>
@@ -40,10 +47,23 @@ export const FeaturedTempleCard: React.FC<FeaturedTempleCardProps> = ({
             >
               {temple.name}
             </h3>
-            <span className="inline-flex items-center gap-1 bg-[#DCFCE7] text-[#15803D] text-[9px] font-bold px-2 py-0.5 rounded-full flex-shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#15803D]" />
-              Open Now
-            </span>
+            {temple.opening_status === "open" && (
+              <span className="inline-flex items-center gap-1 bg-[#DCFCE7] text-[#15803D] text-[9px] font-bold px-2 py-0.5 rounded-full flex-shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#15803D]" />
+                Open Now
+              </span>
+            )}
+            {temple.opening_status === "closed" && (
+              <span className="inline-flex items-center gap-1 bg-rose-50 text-rose-700 text-[9px] font-bold px-2 py-0.5 rounded-full flex-shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-rose-600" />
+                Closed
+              </span>
+            )}
+            {(!temple.opening_status || temple.opening_status === "unverified") && (
+              <span className="inline-flex items-center gap-1 bg-stone-100 text-stone-600 text-[9px] font-bold px-2 py-0.5 rounded-full flex-shrink-0">
+                Verify Timings
+              </span>
+            )}
           </div>
 
           {/* Timings */}

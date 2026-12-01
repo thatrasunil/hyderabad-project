@@ -1,7 +1,20 @@
 import type { NextConfig } from "next";
 
+const extraDevOrigins = (process.env.ALLOWED_DEV_ORIGINS ?? "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
 const nextConfig: NextConfig = {
   devIndicators: false,
+  allowedDevOrigins: [
+    "**.ngrok-free.app",
+    "**.ngrok-free.dev",
+    "**.ngrok.app",
+    "**.ngrok.io",
+    "**.ngrok.dev",
+    ...extraDevOrigins,
+  ],
   async rewrites() {
     return [
       {

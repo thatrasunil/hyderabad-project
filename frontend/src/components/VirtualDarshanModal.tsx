@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { X, Sparkles, Bell, Flame, CheckCircle2, MapPin, Clock, Flower2 } from "lucide-react";
+import { X, Sparkles, Bell, Flame, CheckCircle2, MapPin, Clock, Flower2, AlertTriangle, ExternalLink } from "lucide-react";
 import { TempleItem } from "@/types";
 import { playTempleBell } from "@/utils/audio";
+import { FALLBACK_TEMPLE_IMAGE } from "@/data/templesMaster";
 
 interface VirtualDarshanModalProps {
   temple: TempleItem | null;
@@ -33,7 +34,7 @@ export const VirtualDarshanModal: React.FC<VirtualDarshanModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4 animate-in fade-in">
-      <div className="w-full max-w-md bg-[#fdfbf7] rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col relative">
+      <div className="w-full max-w-md md:max-w-xl bg-[#fdfbf7] rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col relative">
         {/* Floating Petals */}
         {flowersActive && (
           <div className="absolute inset-0 pointer-events-none z-30 overflow-hidden">
@@ -53,10 +54,16 @@ export const VirtualDarshanModal: React.FC<VirtualDarshanModalProps> = ({
         )}
 
         {/* Top Image Banner */}
-        <div className="relative w-full h-56 bg-stone-900 flex-shrink-0">
+        <div className="relative w-full h-56 md:h-64 bg-stone-900 flex-shrink-0">
           <img
             src={temple.image_url}
             alt={temple.name}
+            onError={(e) => {
+              const img = e.currentTarget;
+              if (img.src !== FALLBACK_TEMPLE_IMAGE) {
+                img.src = FALLBACK_TEMPLE_IMAGE;
+              }
+            }}
             className="w-full h-full object-cover opacity-90"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
@@ -76,8 +83,13 @@ export const VirtualDarshanModal: React.FC<VirtualDarshanModalProps> = ({
               Sacred Abode
             </span>
             <h2 className="text-lg font-bold font-sacred text-white leading-tight">
-              {temple.name}
+              {temple.display_name || temple.name}
             </h2>
+            {temple.official_name && temple.official_name !== (temple.display_name || temple.name) && (
+              <p className="text-[11px] text-amber-200/90 font-medium leading-tight mt-0.5">
+                {temple.official_name}
+              </p>
+            )}
             <p className="text-xs text-stone-300 font-medium mt-0.5 flex items-center gap-1">
               <MapPin className="w-3 h-3 text-amber-400" />
               {temple.location}
@@ -87,6 +99,12 @@ export const VirtualDarshanModal: React.FC<VirtualDarshanModalProps> = ({
 
         {/* Interactive Devotional Actions */}
         <div className="p-4 flex-1 overflow-y-auto space-y-3">
+          {temple.verification_status === "needs_confirmation" && temple.verification_note && (
+            <div className="bg-amber-50 border border-amber-300 rounded-xl p-2.5 flex items-start gap-2 text-[11px] text-amber-900">
+              <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
+              <span>{temple.verification_note}</span>
+            </div>
+          )}
           {/* Quick Offering Bar */}
           <div className="bg-amber-50/80 border border-amber-200/90 rounded-2xl p-3 flex items-center justify-around shadow-xs">
             {/* Ring Bell */}
@@ -137,15 +155,57 @@ export const VirtualDarshanModal: React.FC<VirtualDarshanModalProps> = ({
 
             <div className="flex items-center justify-between text-xs pt-1.5 border-t border-stone-100">
               <span className="font-semibold text-stone-600">Crowd Rush Today:</span>
-              <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                <CheckCircle2 className="w-3 h-3" />
-                {temple.crowd_level} (~{temple.crowd_wait_time})
-              </span>
+              {temple.crowd_level ? (
+                <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <CheckCircle2 className="w-3 h-3" />
+                  {temple.crowd_level}{temple.crowd_wait_time ? ` (${temple.crowd_wait_time})` : ""}
+                </span>
+              ) : (
+                <span className="text-[10px] font-medium text-stone-500">
+                  Live crowd data unavailable
+                </span>
+              )}
             </div>
+
+            {temple.managing_authority && (
+              <div className="flex items-center justify-between text-[11px] pt-1.5 border-t border-stone-100 gap-2">
+                <span className="font-semibold text-stone-600">Authority:</span>
+                <span className="text-stone-800 font-medium text-right">{temple.managing_authority}</span>
+              </div>
+            )}
 
             <p className="text-[11px] text-stone-600 pt-1 leading-relaxed">
               {temple.description}
             </p>
+
+            {temple.official_source_url && (
+              <a
+                href={temple.official_source_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-orange-700 hover:text-orange-800 pt-1"
+              >
+                Official Temple Portal <ExternalLink className="w-3 h-3" />
+              </a>
+            )}
+
+            {temple.image_record?.verification_status === "verified" && (
+              <p className="text-[10px] text-stone-400 pt-1 border-t border-stone-100">
+                Photo:{" "}
+                {temple.image_record.source_page_url ? (
+                  <a
+                    href={temple.image_record.source_page_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline hover:text-stone-600"
+                  >
+                    {temple.image_record.attribution_text}
+                  </a>
+                ) : (
+                  temple.image_record.attribution_text
+                )}
+              </p>
+            )}
           </div>
 
           {/* Book Seva CTA */}

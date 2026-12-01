@@ -3,7 +3,7 @@
 import React from "react";
 import { Home, Calendar, Bed, Car } from "lucide-react";
 
-export type TabType = "home" | "temples" | "sevas" | "stays" | "cabs";
+export type TabType = "home" | "temples" | "sevas" | "stays" | "cabs" | "circuits";
 
 interface BottomNavProps {
   activeTab: TabType;
@@ -15,7 +15,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
   onChangeTab,
 }) => {
   return (
-    <nav className="fixed bottom-0 left-0 right-0 max-w-[390px] mx-auto bg-[#FFFFFF] border-t border-[#F1E9DE] py-1.5 px-2 z-40 shadow-[0_-3px_12px_rgba(0,0,0,0.04)] select-none">
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 max-w-[390px] mx-auto bg-[#FFFFFF] border-t border-[#F1E9DE] py-1.5 px-2 z-40 shadow-[0_-3px_12px_rgba(0,0,0,0.04)] select-none">
       <div className="flex items-center justify-around">
         {/* Home */}
         <button

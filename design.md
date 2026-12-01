@@ -15,7 +15,7 @@ TirthaSahayak's visual identity balances **sacred devotional tradition** with **
 
 ## 🌈 Color Palette & Design Tokens
 
-Defined in [frontend/src/app/globals.css](file:///e:/Projects/Darshan/hyderabad-project/frontend/src/app/globals.css):
+Defined in [frontend/src/app/globals.css](frontend/src/app/globals.css):
 
 ### 1. Sacred & Brand Colors
 | Token Name | Hex Code | Swatch | Role & Usage |
@@ -105,3 +105,6 @@ Defined in [frontend/src/app/globals.css](file:///e:/Projects/Darshan/hyderabad-
 | **2026-11-30** | `MobileFrame.tsx` | Added dual-view toggle supporting both iPhone 16 Pro chassis mockup (`max-w-[390px]`) and expansive responsive desktop view (`max-w-2xl`). |
 | **2026-11-30** | `PilgrimHero.tsx` | Blended sunlit temple gopuram image over sunset gradient (`#FCECD8` -> `#FAF6EE`) with multiply mask. |
 | **2026-11-30** | `globals.css` | Defined master CSS custom variables for terracotta, saffron, parchment, and custom temple shadow elevations. |
+| **2026-12-01** | `DesktopSidebar.tsx`, `DesktopHeader.tsx`, `DesktopHome.tsx` | Added responsive `md+` desktop shell with collapsible sidebar, sticky global search header, GPS status pill, and full-width Sacred Dashboard. |
+| **2026-12-01** | `CircuitsTabScreen.tsx`, `TabScreens.tsx` | Added curated Pilgrimage Circuits view (Tirupati Divine Triad, Nallamala & Rayalaseema Trail, Coastal Andhra Circuit) and deity category filter pills. |
+| **2026-12-01** | `templesMaster.ts`, `templeImages.ts`, `VirtualDarshanModal.tsx` | Added 36-temple master dataset with IST opening status badges (`open`/`closed`/`unverified`), verification badges, Wikimedia Commons attribution, and SVG fallback image. |

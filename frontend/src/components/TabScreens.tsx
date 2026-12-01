@@ -14,111 +14,232 @@ import {
   ShieldCheck,
   ChevronRight,
   Sparkles,
+  Search,
+  AlertTriangle,
+  XCircle,
+  X,
 } from "lucide-react";
 import { TempleItem, SevaItem, StayItem, CabItem } from "@/types";
+import {
+  TEMPLE_CATEGORIES,
+  FALLBACK_TEMPLE_IMAGE,
+  matchesTempleCategory,
+} from "@/data/templesMaster";
 
 // ------------------- Temples Screen -------------------
 export const TemplesTabScreen: React.FC<{
   temples: TempleItem[];
+  searchQuery?: string;
+  onSearchChange?: (q: string) => void;
+  isLoading?: boolean;
+  errorMessage?: string | null;
   onSelectTemple: (t: TempleItem) => void;
   onBookSeva: (templeId: string) => void;
-}> = ({ temples, onSelectTemple, onBookSeva }) => {
+}> = ({
+  temples,
+  searchQuery = "",
+  onSearchChange,
+  isLoading = false,
+  errorMessage = null,
+  onSelectTemple,
+  onBookSeva,
+}) => {
   const [filterDeity, setFilterDeity] = useState<string>("all");
 
-  const filtered = temples.filter((t) => {
-    if (filterDeity === "all") return true;
-    return t.deity.toLowerCase().includes(filterDeity.toLowerCase());
-  });
+  const filtered = temples.filter((t) =>
+    matchesTempleCategory(t, filterDeity)
+  );
 
   return (
-    <div className="w-full px-4 py-3 space-y-3 pb-20">
-      <div className="flex items-center justify-between">
+    <div className="w-full px-4 md:px-0 py-3 md:py-0 space-y-3 md:space-y-5 pb-20 md:pb-8">
+      <div className="flex items-center justify-between md:hidden">
         <div>
           <h2 className="text-base font-bold text-stone-900 font-serif">
             Sacred Temples Directory
           </h2>
           <p className="text-[11px] text-stone-500">
-            Timings, crowd updates & divine rituals
+            {filtered.length} {filtered.length === 1 ? "temple" : "temples"} • Timings, locations &amp; divine rituals
           </p>
         </div>
       </div>
 
-      {/* Filter Chips */}
-      <div className="flex gap-1.5 overflow-x-auto no-scrollbar py-1">
-        {[
-          { id: "all", label: "All Temples" },
-          { id: "Venkateswara", label: "Lord Balaji" },
-          { id: "Shiva", label: "Lord Shiva" },
-          { id: "Vinayaka", label: "Ganesha" },
-          { id: "Narasimha", label: "Narasimha" },
-        ].map((chip) => (
-          <button
-            key={chip.id}
-            onClick={() => setFilterDeity(chip.id)}
-            className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
-              filterDeity === chip.id
-                ? "bg-orange-600 text-white shadow-sm"
-                : "bg-white text-stone-600 border border-stone-200"
-            }`}
-          >
-            {chip.label}
-          </button>
-        ))}
+      {/* Desktop Search & Filter Toolbar */}
+      <div className="md:bg-white md:rounded-2xl md:p-4 md:border md:border-[#EFE5D8] md:shadow-card-subtle space-y-3">
+        <div className="md:flex md:items-center md:justify-between md:gap-4">
+          {/* Directory Search Input */}
+          {onSearchChange && (
+            <div className="relative md:flex-1 md:max-w-md">
+              <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => onSearchChange(e.target.value)}
+                placeholder="Search temple, alias, deity, town or district..."
+                aria-label="Search Sacred Temples Directory"
+                className="w-full pl-8 pr-8 py-2 md:py-2.5 bg-white border border-amber-200/80 rounded-xl text-xs md:text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-orange-500/30 focus:border-orange-500"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => onSearchChange("")}
+                  aria-label="Clear search"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+          )}
+
+          <p className="hidden md:block text-xs font-semibold text-[#6E5E52]">
+            Showing <span className="text-[#291E14] font-bold">{filtered.length}</span>{" "}
+            {filtered.length === 1 ? "temple" : "temples"}
+          </p>
+        </div>
+
+        {/* Filter Chips */}
+        <div className="flex gap-1.5 md:gap-2 overflow-x-auto md:overflow-visible md:flex-wrap no-scrollbar py-1 md:py-0">
+          {TEMPLE_CATEGORIES.map((chip) => (
+            <button
+              key={chip.id}
+              onClick={() => setFilterDeity(chip.id)}
+              className={`px-3 py-1 md:px-3.5 md:py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
+                filterDeity === chip.id
+                  ? "bg-orange-600 text-white shadow-sm"
+                  : "bg-white text-stone-600 border border-stone-200 hover:border-amber-300"
+              }`}
+            >
+              {chip.label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* List */}
-      <div className="space-y-3">
-        {filtered.map((temple) => (
-          <div
-            key={temple.id}
-            className="bg-white rounded-2xl p-3 border border-amber-200/80 shadow-sm flex flex-col sm:flex-row gap-3 hover:shadow-md transition-shadow"
-          >
-            <div className="relative w-full sm:w-28 h-32 sm:h-28 rounded-xl overflow-hidden bg-stone-100 flex-shrink-0">
-              <img
-                src={temple.image_url}
-                alt={temple.name}
-                className="w-full h-full object-cover"
-              />
-              <span className="absolute top-2 left-2 bg-black/60 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full backdrop-blur-xs flex items-center gap-1">
-                <MapPin className="w-2.5 h-2.5 text-amber-400" />
-                {temple.distance_km} km
-              </span>
-            </div>
+      {/* Optional Loading / Fallback Notice */}
+      {isLoading && (
+        <div className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+          Refreshing temple directory...
+        </div>
+      )}
+      {errorMessage && (
+        <div className="text-[11px] text-stone-600 bg-stone-100 border border-stone-200 rounded-xl px-3 py-2">
+          {errorMessage}
+        </div>
+      )}
 
-            <div className="flex-1 flex flex-col justify-between">
-              <div>
-                <div className="flex items-start justify-between gap-1">
-                  <h3 className="text-xs sm:text-sm font-bold text-stone-900 leading-snug">
-                    {temple.name}
-                  </h3>
-                  <span className="inline-flex items-center gap-0.5 bg-emerald-50 text-emerald-700 text-[9px] font-bold px-1.5 py-0.5 rounded-full border border-emerald-200 flex-shrink-0">
-                    <CheckCircle2 className="w-2.5 h-2.5" />
-                    Open
+      {/* Empty State */}
+      {!isLoading && filtered.length === 0 && (
+        <div className="bg-white rounded-2xl p-6 border border-amber-200/80 text-center space-y-2">
+          <p className="text-xs font-bold text-stone-800">
+            No temples matched your search or category filter.
+          </p>
+          <p className="text-[11px] text-stone-500">
+            Try searching by common name, official name, deity, or town (e.g., Kanipakam, Srisailam, Tirupati).
+          </p>
+          {(searchQuery || filterDeity !== "all") && (
+            <button
+              type="button"
+              onClick={() => {
+                setFilterDeity("all");
+                onSearchChange?.("");
+              }}
+              className="px-3 py-1.5 bg-orange-600 text-white text-xs font-semibold rounded-lg"
+            >
+              Reset Filters
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* List / Desktop Grid */}
+      <div className="space-y-3 md:space-y-0 md:grid md:grid-cols-2 xl:grid-cols-3 md:gap-5">
+        {filtered.map((temple) => {
+          const status = temple.opening_status ?? (temple.is_open === true ? "open" : temple.is_open === false ? "closed" : "unverified");
+          return (
+            <div
+              key={temple.temple_id || temple.id}
+              onClick={() => onSelectTemple(temple)}
+              className="bg-white rounded-2xl p-3 md:p-4 border border-amber-200/80 shadow-sm flex flex-col sm:flex-row md:flex-col gap-3 hover:shadow-md hover:border-[#E2B78A] transition-all cursor-pointer"
+            >
+              <div className="relative w-full sm:w-28 md:w-full h-32 sm:h-28 md:h-48 rounded-xl overflow-hidden bg-stone-100 flex-shrink-0">
+                <img
+                  src={temple.image_url || temple.image}
+                  alt={temple.display_name || temple.name}
+                  onError={(e) => {
+                    const img = e.currentTarget;
+                    if (img.src !== FALLBACK_TEMPLE_IMAGE) {
+                      img.src = FALLBACK_TEMPLE_IMAGE;
+                    }
+                  }}
+                  className="w-full h-full object-cover"
+                />
+                {temple.distance_km != null && (
+                  <span className="absolute top-2 left-2 bg-black/60 text-white text-[10px] md:text-xs font-semibold px-2 py-0.5 rounded-full backdrop-blur-xs flex items-center gap-1">
+                    <MapPin className="w-2.5 h-2.5 text-amber-400" />
+                    {temple.distance_km} km
                   </span>
-                </div>
-                <p className="text-[10px] text-amber-800 font-medium mt-0.5">
-                  {temple.deity} • {temple.location}
-                </p>
-                <p className="text-[10px] text-stone-500 mt-1 line-clamp-2">
-                  {temple.description}
-                </p>
+                )}
               </div>
 
-              <div className="mt-2 pt-2 border-t border-stone-100 flex items-center justify-between">
-                <div className="text-[10px] text-stone-600 flex items-center gap-1">
-                  <Clock className="w-3 h-3 text-amber-600" />
-                  <span>{temple.timings}</span>
+              <div className="flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-start justify-between gap-1.5">
+                    <h3 className="text-xs sm:text-sm md:text-base font-bold text-stone-900 leading-snug">
+                      {temple.display_name || temple.name}
+                    </h3>
+                    {status === "open" && (
+                      <span className="inline-flex items-center gap-0.5 bg-emerald-50 text-emerald-700 text-[9px] md:text-[11px] font-bold px-1.5 md:px-2 py-0.5 rounded-full border border-emerald-200 flex-shrink-0">
+                        <CheckCircle2 className="w-2.5 h-2.5" />
+                        Open
+                      </span>
+                    )}
+                    {status === "closed" && (
+                      <span className="inline-flex items-center gap-0.5 bg-rose-50 text-rose-700 text-[9px] md:text-[11px] font-bold px-1.5 md:px-2 py-0.5 rounded-full border border-rose-200 flex-shrink-0">
+                        <XCircle className="w-2.5 h-2.5" />
+                        Closed
+                      </span>
+                    )}
+                    {status === "unverified" && (
+                      <span className="inline-flex items-center gap-0.5 bg-stone-100 text-stone-600 text-[9px] md:text-[11px] font-bold px-1.5 md:px-2 py-0.5 rounded-full border border-stone-200 flex-shrink-0">
+                        <Clock className="w-2.5 h-2.5" />
+                        Unverified
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[10px] md:text-xs text-amber-800 font-medium mt-0.5 md:mt-1">
+                    {temple.deity} • {temple.location}
+                  </p>
+                  {temple.verification_status === "needs_confirmation" && (
+                    <span className="inline-flex items-center gap-1 mt-1 bg-amber-50 text-amber-800 border border-amber-300 text-[9px] font-semibold px-2 py-0.5 rounded-full">
+                      <AlertTriangle className="w-2.5 h-2.5 text-amber-600" />
+                      Confirmation needed (Avanigadda / Mopidevi)
+                    </span>
+                  )}
+                  <p className="text-[10px] md:text-xs text-stone-500 mt-1 md:mt-2 line-clamp-2 md:line-clamp-3">
+                    {temple.description}
+                  </p>
                 </div>
-                <button
-                  onClick={() => onBookSeva(temple.id)}
-                  className="px-2.5 py-1 bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-[10px] rounded-lg border border-amber-200 transition-colors"
-                >
-                  View Sevas &rarr;
-                </button>
+
+                <div className="mt-2 md:mt-3 pt-2 md:pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
+                  <div className="text-[10px] md:text-xs text-stone-600 flex items-center gap-1 min-w-0">
+                    <Clock className="w-3 h-3 text-amber-600 flex-shrink-0" />
+                    <span className="truncate">{temple.regular_timings || temple.timings}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onBookSeva(temple.id);
+                    }}
+                    className="px-2.5 py-1 md:px-3 md:py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-[10px] md:text-xs rounded-lg border border-amber-200 transition-colors flex-shrink-0"
+                  >
+                    View Sevas &rarr;
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
@@ -130,8 +251,8 @@ export const SevasTabScreen: React.FC<{
   onSelectSeva: (s: SevaItem) => void;
 }> = ({ sevas, onSelectSeva }) => {
   return (
-    <div className="w-full px-4 py-3 space-y-3 pb-20">
-      <div>
+    <div className="w-full px-4 md:px-0 py-3 md:py-0 space-y-3 md:space-y-5 pb-20 md:pb-8">
+      <div className="md:hidden">
         <h2 className="text-base font-bold text-stone-900 font-serif">
           Temple Sevas & Archanas
         </h2>
@@ -140,41 +261,44 @@ export const SevasTabScreen: React.FC<{
         </p>
       </div>
 
-      <div className="space-y-3">
+      <div className="space-y-3 md:space-y-0 md:grid md:grid-cols-2 xl:grid-cols-3 md:gap-5">
         {sevas.map((seva) => (
           <div
             key={seva.id}
-            className="bg-white rounded-2xl p-3.5 border border-amber-200/80 shadow-sm flex flex-col justify-between"
+            className="bg-white rounded-2xl p-3.5 md:p-5 border border-amber-200/80 shadow-sm flex flex-col justify-between"
           >
-            <div className="flex items-start justify-between">
+            <div className="flex items-start justify-between gap-2">
               <div>
-                <span className="text-[10px] font-semibold text-orange-700 uppercase tracking-wider">
+                <span className="text-[10px] md:text-xs font-semibold text-orange-700 uppercase tracking-wider">
                   {seva.temple_name}
                 </span>
-                <h3 className="text-xs sm:text-sm font-bold text-stone-900 mt-0.5">
+                <h3 className="text-xs sm:text-sm md:text-base font-bold text-stone-900 mt-0.5">
                   {seva.seva_name}
                 </h3>
               </div>
-              <div className="text-right">
-                <span className="text-xs sm:text-sm font-extrabold text-stone-900">
+              <div className="text-right flex-shrink-0">
+                <span className="text-xs sm:text-sm md:text-base font-extrabold text-stone-900">
                   ₹{seva.price_inr}
                 </span>
-                <span className="block text-[9px] text-emerald-700 font-semibold">
+                <span className="block text-[9px] md:text-[11px] text-emerald-700 font-semibold">
                   {seva.availability_status}
                 </span>
               </div>
             </div>
 
-            <p className="text-[11px] text-stone-600 mt-2">{seva.description}</p>
+            <p className="text-[11px] md:text-xs text-stone-600 mt-2 leading-relaxed">{seva.description}</p>
+            <p className="hidden md:block text-xs text-stone-500 mt-2">
+              <strong className="text-stone-700">Timing:</strong> {seva.timing}
+            </p>
 
-            <div className="mt-3 pt-2 border-t border-stone-100 flex items-center justify-between">
-              <div className="text-[10px] text-stone-500">
+            <div className="mt-3 pt-2 md:pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
+              <div className="text-[10px] md:text-xs text-stone-500">
                 <span className="font-semibold text-stone-700">Prasadam:</span>{" "}
                 {seva.prasad_included}
               </div>
               <button
                 onClick={() => onSelectSeva(seva)}
-                className="px-3 py-1.5 bg-orange-600 hover:bg-orange-700 text-white font-bold text-[11px] rounded-lg shadow-sm transition-colors"
+                className="px-3 py-1.5 md:px-4 md:py-2 bg-orange-600 hover:bg-orange-700 text-white font-bold text-[11px] md:text-xs rounded-lg shadow-sm transition-colors flex-shrink-0"
               >
                 Book Seva
               </button>
@@ -198,8 +322,8 @@ export const StaysTabScreen: React.FC<{
   });
 
   return (
-    <div className="w-full px-4 py-3 space-y-3 pb-20">
-      <div>
+    <div className="w-full px-4 md:px-0 py-3 md:py-0 space-y-3 md:space-y-5 pb-20 md:pb-8">
+      <div className="md:hidden">
         <h2 className="text-base font-bold text-stone-900 font-serif">
           Pilgrim Accommodations
         </h2>
@@ -209,10 +333,10 @@ export const StaysTabScreen: React.FC<{
       </div>
 
       {/* Tabs */}
-      <div className="grid grid-cols-3 gap-1 bg-stone-200/70 p-1 rounded-xl">
+      <div className="grid grid-cols-3 gap-1 bg-stone-200/70 p-1 rounded-xl md:max-w-md">
         <button
           onClick={() => setFilterType("all")}
-          className={`py-1 text-xs font-semibold rounded-lg transition-colors ${
+          className={`py-1 md:py-1.5 text-xs font-semibold rounded-lg transition-colors ${
             filterType === "all" ? "bg-white text-stone-900 shadow-xs" : "text-stone-600"
           }`}
         >
@@ -220,7 +344,7 @@ export const StaysTabScreen: React.FC<{
         </button>
         <button
           onClick={() => setFilterType("Satram")}
-          className={`py-1 text-xs font-semibold rounded-lg transition-colors ${
+          className={`py-1 md:py-1.5 text-xs font-semibold rounded-lg transition-colors ${
             filterType === "Satram" ? "bg-white text-stone-900 shadow-xs" : "text-stone-600"
           }`}
         >
@@ -228,7 +352,7 @@ export const StaysTabScreen: React.FC<{
         </button>
         <button
           onClick={() => setFilterType("Hotel")}
-          className={`py-1 text-xs font-semibold rounded-lg transition-colors ${
+          className={`py-1 md:py-1.5 text-xs font-semibold rounded-lg transition-colors ${
             filterType === "Hotel" ? "bg-white text-stone-900 shadow-xs" : "text-stone-600"
           }`}
         >
@@ -236,11 +360,11 @@ export const StaysTabScreen: React.FC<{
         </button>
       </div>
 
-      <div className="space-y-3">
+      <div className="space-y-3 md:space-y-0 md:grid md:grid-cols-2 xl:grid-cols-3 md:gap-5">
         {filtered.map((stay) => (
           <div
             key={stay.id}
-            className="bg-white rounded-2xl p-3.5 border border-amber-200/80 shadow-sm flex flex-col justify-between"
+            className="bg-white rounded-2xl p-3.5 md:p-5 border border-amber-200/80 shadow-sm flex flex-col justify-between"
           >
             <div className="flex items-start justify-between">
               <div>
@@ -301,8 +425,8 @@ export const CabsTabScreen: React.FC<{
   cabs: CabItem[];
 }> = ({ cabs }) => {
   return (
-    <div className="w-full px-4 py-3 space-y-3 pb-20">
-      <div>
+    <div className="w-full px-4 md:px-0 py-3 md:py-0 space-y-3 md:space-y-5 pb-20 md:pb-8">
+      <div className="md:hidden">
         <h2 className="text-base font-bold text-stone-900 font-serif">
           Pilgrim Cab Services
         </h2>
@@ -311,11 +435,11 @@ export const CabsTabScreen: React.FC<{
         </p>
       </div>
 
-      <div className="space-y-3">
+      <div className="space-y-3 md:space-y-0 md:grid md:grid-cols-2 xl:grid-cols-3 md:gap-5">
         {cabs.map((cab) => (
           <div
             key={cab.id}
-            className="bg-white rounded-2xl p-3.5 border border-indigo-100 shadow-sm"
+            className="bg-white rounded-2xl p-3.5 md:p-5 border border-indigo-100 shadow-sm flex flex-col justify-between"
           >
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-2.5">
@@ -367,6 +491,130 @@ export const CabsTabScreen: React.FC<{
             </div>
           </div>
         ))}
+      </div>
+    </div>
+  );
+};
+
+// ------------------- Pilgrimage Circuits Screen -------------------
+export const CircuitsTabScreen: React.FC<{
+  temples: TempleItem[];
+  onSelectTemple: (t: TempleItem) => void;
+  onBookSeva: () => void;
+}> = ({ temples, onSelectTemple, onBookSeva }) => {
+  const circuits = [
+    {
+      id: "tirupati-triad",
+      title: "Tirupati Divine Triad",
+      region: "Tirupati & Chittoor Districts",
+      duration: "2 Days • Recommended",
+      description:
+        "Begin with Tirumala Sri Venkateswara Swamy darshan, proceed to Srikalahasti for Rahu-Ketu Puja, and seek blessings at Kanipakam Swayambhu Vinayaka Temple.",
+      templeIds: ["tirumala-balaji", "srikalahasti-temple", "kanipakam-vinayaka"],
+    },
+    {
+      id: "nallamala-trail",
+      title: "Nallamala & Rayalaseema Sacred Trail",
+      region: "Nandyal & Kurnool Districts",
+      duration: "2–3 Days",
+      description:
+        "Combine Srisailam Mallikarjuna Jyotirlinga & Bhramaramba Shakti Peetha with Mahanandi and Ahobilam Narasimha shrines.",
+      templeIds: ["srisailam-mallikarjuna", "mahanandi-temple", "ahobilam-narasimha"],
+    },
+    {
+      id: "coastal-circuit",
+      title: "Coastal Andhra Sacred Circuit",
+      region: "Vijayawada • Annavaram • Visakhapatnam",
+      duration: "2–3 Days",
+      description:
+        "Visit Kanaka Durga on Indrakeeladri Hill, Sri Veera Venkata Satyanarayana Swamy at Annavaram, and Simhachalam Varaha Lakshmi Narasimha Temple.",
+      templeIds: [
+        "kanaka-durga-vijayawada",
+        "annavaram-satyanarayana",
+        "varaha-lakshmi-narasimha",
+      ],
+    },
+  ];
+
+  return (
+    <div className="w-full px-4 md:px-0 py-3 md:py-0 space-y-5 pb-20 md:pb-8">
+      <div className="md:hidden">
+        <h2 className="text-base font-bold text-stone-900 font-serif">
+          Pilgrimage Circuits
+        </h2>
+        <p className="text-[11px] text-stone-500">
+          Curated multi-temple routes from verified shrines
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        {circuits.map((circuit) => {
+          const stops = circuit.templeIds
+            .map((id) => temples.find((t) => t.id === id || t.temple_id === id))
+            .filter((t): t is TempleItem => Boolean(t));
+
+          return (
+            <div
+              key={circuit.id}
+              className="bg-white rounded-2xl p-5 border border-[#EFE5D8] shadow-card-subtle flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold text-[#9A4D1A] bg-[#FAF4EA] px-2.5 py-0.5 rounded-full border border-[#EFE5D8]">
+                    {circuit.duration}
+                  </span>
+                  <span className="text-[11px] text-[#6E5E52] font-medium">
+                    {circuit.region}
+                  </span>
+                </div>
+
+                <h3 className="text-lg font-bold text-[#291E14] font-serif mt-3">
+                  {circuit.title}
+                </h3>
+                <p className="text-xs text-[#6E5E52] mt-1.5 leading-relaxed">
+                  {circuit.description}
+                </p>
+
+                <div className="mt-4 space-y-2">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#96867A]">
+                    Temple Stops ({stops.length})
+                  </p>
+                  {stops.map((stop, idx) => (
+                    <button
+                      key={stop.id}
+                      type="button"
+                      onClick={() => onSelectTemple(stop)}
+                      className="w-full flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#FAF7F2] hover:bg-[#FFF3E6] border border-[#EFE5D8] text-left transition-colors group"
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span className="w-6 h-6 rounded-full bg-[#C84411] text-white text-xs font-bold flex items-center justify-center flex-shrink-0">
+                          {idx + 1}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="text-xs font-bold text-[#291E14] truncate group-hover:text-[#C84411]">
+                            {stop.display_name || stop.name}
+                          </p>
+                          <p className="text-[11px] text-[#6E5E52] truncate">
+                            {stop.village_or_town} • {stop.regular_timings || stop.timings}
+                          </p>
+                        </div>
+                      </div>
+                      <ChevronRight className="w-4 h-4 text-[#C84411] flex-shrink-0" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={onBookSeva}
+                className="mt-5 w-full py-2.5 bg-[#C84411] hover:bg-[#B23B0D] text-white text-xs font-bold rounded-xl transition-colors"
+              >
+                Book Sevas for Circuit &rarr;
+              </button>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

@@ -10,34 +10,27 @@ Built using **Next.js (App Router, Tailwind CSS, TypeScript)** and **Python (Fas
    - Brand Logo with Gopuram icon and tagline `Plan • Pray • Proceed`.
    - Notification Bell with live alerts (TTD seva quota announcements, special pooja batches).
    - Sidebar Drawer with multilingual support (English, Telugu, Hindi, Tamil), TTD Helpline (`1800-425-4141`), and Temple Dress Code guidelines.
+   - **Responsive Desktop Experience (`md+`)**: Collapsible `DesktopSidebar`, sticky `DesktopHeader` with global search & GPS status, and full-width `DesktopHome` Sacred Dashboard.
 2. **Pilgrim Hero & Search**:
    - Warm sunrise temple background.
-   - Real-time search for temples, deities, and locations.
-   - Voice search trigger.
-3. **🔥 Famous Temples Near You**:
-   - Horizontal snap carousel featuring:
-     - Tirumala Balaji Temple (`125 km`)
-     - Kanipakam Vinayaka Temple (`70 km`)
-     - Srikalahasti Temple (`50 km`)
-     - Varaha Lakshmi Narasimha Temple (`110 km`)
-     - Yadagirigutta Sri Lakshmi Narasimha Swamy (`65 km`)
-   - Pagination dots and "See All" view.
+   - Real-time search across 36 South Indian temples (English, Telugu, Hindi, aliases, deities, towns, and districts) with deity category filters.
+   - Voice search trigger and optional browser geolocation (`navigator.geolocation`) for Haversine distance sorting.
+3. **🔥 Famous Temples & Live IST Status**:
+   - Horizontal snap carousel featuring verified temples (Tirumala Balaji, Kanipakam Vinayaka, Srikalahasti, Srisailam Mallikarjuna, Simhachalam, Yadagirigutta, and more).
+   - Real-time IST (`UTC+05:30`) opening status (`open`, `closed`, `unverified`) and Wikimedia Commons image attribution with offline SVG fallback.
 4. **Quick Glance Card (Tirumala Balaji Temple)**:
-   - "✔ Open Now" status badge.
-   - Timings: `6:00 AM - 9:00 PM`.
-   - Sevas Available: `Suprabhatam, Archana, Kalyanotsavam & more >`.
+   - Live opening status badge, timings (`6:00 AM - 9:00 PM`), and quick sevas (`Suprabhatam, Archana, Kalyanotsavam & more >`).
 5. **Smart Pilgrim Services Grid**:
    - **Free Stay (Satram)**: Free Devasthanam dharmashalas, lockers, Annadanam meals.
    - **Paid Stay (Hotels)**: Verified AC/Non-AC hotels starting from ₹1,000/night.
    - **Today's Crowd**: Live Vaikuntam queue sensor, compartments status (14/31), expected wait time (~1.5 hrs), and best visit recommendations.
-6. **Verified Pilgrim Cabs**:
-   - Direct taxi booking from Hyderabad, Tirupati, Renigunta, and Vijayawada.
-   - Sedans, Innova Crysta, and 14-seater Tempo Travellers with driver contacts.
-7. **Bottom Navigation**:
-   - `Home`, `Temples`, `Sevas`, `Stays`, `Cabs`.
-   - Live booking modal with instant receipt generation.
-8. **View Modes**:
-   - Toggle between realistic iPhone frame mockup and full responsive web view.
+6. **Verified Pilgrim Cabs & Pilgrimage Circuits**:
+   - Direct taxi booking from Hyderabad, Tirupati, Renigunta, and Vijayawada (Sedans, Innova Crysta, 14-seater Tempo Travellers).
+   - **Pilgrimage Circuits**: Curated multi-temple itineraries (Tirupati Divine Triad, Nallamala & Rayalaseema Trail, Coastal Andhra Circuit).
+7. **Bottom Navigation & View Modes**:
+   - Mobile bottom dock (`Home`, `Temples`, `Sevas`, `Stays`, `Cabs`) and desktop sidebar (plus `Pilgrimage Circuits`).
+   - Live booking modal with instant receipt generation (`TS-<timestamp>`).
+   - Realistic iPhone 16 Pro frame mockup on mobile/small viewports and full responsive web dashboard on desktop.
 
 ---
 

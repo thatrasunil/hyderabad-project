@@ -1,19 +1,51 @@
+import type { TempleImageRecord } from "@/data/templeImages";
+
+export interface Coordinates {
+  lat: number;
+  lon: number;
+}
+
+export type OpeningStatus = "open" | "closed" | "unverified";
+export type VerificationStatus = "verified" | "pending_verification" | "needs_confirmation";
+
 export interface TempleItem {
+  temple_id: string;
   id: string;
+  official_name: string;
+  display_name: string;
   name: string;
-  telugu_name?: string;
-  hindi_name?: string;
+  telugu_name?: string | null;
+  hindi_name?: string | null;
+  aliases: string[];
   deity: string;
+  village_or_town: string;
+  district: string;
+  state: string;
+  country: string;
   location: string;
-  distance_km: number;
+  distance_km?: number | null;
+  image: string;
   image_url: string;
-  is_open: boolean;
+  image_record?: TempleImageRecord;
+  is_open?: boolean | null;
+  opening_status?: OpeningStatus;
+  regular_timings?: string | null;
   timings: string;
+  special_timings?: string | null;
+  sevas?: string[];
   sevas_summary: string;
-  crowd_level: string; // Low, Moderate, High, Peak
-  crowd_wait_time: string;
-  free_stay_available: boolean;
-  hotel_start_price: number;
+  categories: string[];
+  coordinates?: Coordinates | null;
+  managing_authority?: string | null;
+  parent_temple_complex_id?: string | null;
+  verification_status: VerificationStatus;
+  verification_note?: string | null;
+  official_source_url?: string | null;
+  last_verified_at?: string | null;
+  crowd_level?: string | null; // Low, Moderate, High, Peak
+  crowd_wait_time?: string | null;
+  free_stay_available?: boolean | null;
+  hotel_start_price?: number | null;
   description: string;
 }
 

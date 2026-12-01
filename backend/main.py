@@ -1,8 +1,15 @@
 from fastapi import FastAPI, Query, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
-from typing import List, Optional
+from typing import Dict, List, Optional
 import datetime
+
+from temples_data import (
+    load_master_data,
+    haversine_km,
+    compute_opening_status,
+    matches_temple_query,
+)
 
 app = FastAPI(
     title="TirthaSahayak API - Plan • Pray • Proceed",
@@ -20,22 +27,48 @@ app.add_middleware(
 )
 
 # ------------------- Models -------------------
+class Coordinates(BaseModel):
+    lat: float
+    lon: float
+
+
 class TempleItem(BaseModel):
+    temple_id: str
     id: str
+    official_name: str
+    display_name: str
     name: str
     telugu_name: Optional[str] = None
     hindi_name: Optional[str] = None
+    aliases: List[str] = Field(default_factory=list)
     deity: str
+    village_or_town: str
+    district: str
+    state: str
+    country: str = "India"
     location: str
-    distance_km: int
+    distance_km: Optional[int] = None
+    image: str
     image_url: str
-    is_open: bool
+    is_open: Optional[bool] = None
+    opening_status: str = "unverified"  # open, closed, unverified
+    regular_timings: Optional[str] = None
     timings: str
+    special_timings: Optional[str] = None
+    sevas: List[str] = Field(default_factory=list)
     sevas_summary: str
-    crowd_level: str  # Low, Moderate, High, Peak
-    crowd_wait_time: str
-    free_stay_available: bool
-    hotel_start_price: int
+    categories: List[str] = Field(default_factory=list)
+    coordinates: Optional[Coordinates] = None
+    managing_authority: Optional[str] = None
+    parent_temple_complex_id: Optional[str] = None
+    verification_status: str = "pending_verification"  # verified, pending_verification, needs_confirmation
+    verification_note: Optional[str] = None
+    official_source_url: Optional[str] = None
+    last_verified_at: Optional[str] = None
+    crowd_level: Optional[str] = None
+    crowd_wait_time: Optional[str] = None
+    free_stay_available: Optional[bool] = None
+    hotel_start_price: Optional[int] = None
     description: str
 
 class SevaItem(BaseModel):
@@ -92,98 +125,9 @@ class BookingRequest(BaseModel):
     special_notes: Optional[str] = None
 
 # ------------------- Mock Rich Data -------------------
-TEMPLES_RAW = [
-    {
-        "id": "tirumala-balaji",
-        "name": "Tirumala Balaji Temple",
-        "telugu_name": "తిరుమల శ్రీ వేంకటేశ్వర స్వామి దేవాలయం",
-        "hindi_name": "तिरुपति बालाजी मंदिर",
-        "deity": "Lord Sri Venkateswara Swamy",
-        "location": "Tirumala, Tirupati, AP",
-        "distance_km": 125,
-        "image_url": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&auto=format&fit=crop&q=80",
-        "is_open": True,
-        "timings": "6:00 AM - 9:00 PM",
-        "sevas_summary": "Suprabhatam, Archana, Kalyanotsavam & more",
-        "crowd_level": "Moderate",
-        "crowd_wait_time": "~1.5 hrs",
-        "free_stay_available": True,
-        "hotel_start_price": 1000,
-        "description": "The sacred abode of Lord Venkateswara nestled atop the Seven Hills of Seshachalam. World's most visited holy shrine."
-    },
-    {
-        "id": "kanipakam-vinayaka",
-        "name": "Kanipakam Vinayaka Temple",
-        "telugu_name": "కాణిపాకం వరసిద్ధి వినాయక దేవాలయం",
-        "hindi_name": "కాణిపాకం వినాయక దేవాలయం",
-        "deity": "Sri Varasiddhi Vinayaka Swamy",
-        "location": "Kanipakam, Chittoor, AP",
-        "distance_km": 70,
-        "image_url": "https://images.unsplash.com/photo-1621847468516-1ed5d0df56fe?w=600&auto=format&fit=crop&q=80",
-        "is_open": True,
-        "timings": "5:00 AM - 9:30 PM",
-        "sevas_summary": "Ganapathi Homam, Abhishekam, Sahasranamarchana",
-        "crowd_level": "Low",
-        "crowd_wait_time": "~45 mins",
-        "free_stay_available": True,
-        "hotel_start_price": 800,
-        "description": "Historic temple situated in Bahuda river where the self-manifested (Swayambhu) idol of Lord Ganesha is known to grow continuously in size."
-    },
-    {
-        "id": "srikalahasti-temple",
-        "name": "Srikalahasti Temple",
-        "telugu_name": "శ్రీకాళహస్తీశ్వర దేవాలయం",
-        "hindi_name": "श्रीकालहस्ती मंदिर",
-        "deity": "Sri Kalahasteeswara (Vayu Lingam)",
-        "location": "Srikalahasti, Tirupati, AP",
-        "distance_km": 36,
-        "image_url": "https://images.unsplash.com/photo-1605371924599-2d0365da1ae0?w=600&auto=format&fit=crop&q=80",
-        "is_open": True,
-        "timings": "6:00 AM - 9:00 PM",
-        "sevas_summary": "Rahu Ketu Sarpa Dosha Nivarana Puja, Rudrabhishekam",
-        "crowd_level": "Moderate",
-        "crowd_wait_time": "~1.0 hr",
-        "free_stay_available": True,
-        "hotel_start_price": 950,
-        "description": "One of the Pancha Bhoota Sthalams representing the element of Air (Vayu). Renowned for Rahu-Ketu Sarpa Dosha Nivarana pujas."
-    },
-    {
-        "id": "varaha-lakshmi-narasimha",
-        "name": "Varaha Lakshmi Narasimha Temple",
-        "telugu_name": "సింహాచలం వరాహ లక్ష్మీ నరసింహ స్వామి",
-        "hindi_name": "वराह लक्ष्मी नरसिंह मंदिर (सिंहाचलम)",
-        "deity": "Lord Sri Varaha Narasimha",
-        "location": "Simhachalam, Visakhapatnam, AP",
-        "distance_km": 110,
-        "image_url": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=600&auto=format&fit=crop&q=80",
-        "is_open": True,
-        "timings": "7:00 AM - 8:30 PM",
-        "sevas_summary": "Nitya Kalyanam, Chandana Lepana Darshan, Astottara",
-        "crowd_level": "Low",
-        "crowd_wait_time": "~30 mins",
-        "free_stay_available": False,
-        "hotel_start_price": 1200,
-        "description": "Ancient hill temple where the Lord is continuously covered in sandalwood paste, showing his true form only on Akshaya Tritiya."
-    },
-    {
-        "id": "yadagirigutta-narasimha",
-        "name": "Yadagirigutta Sri Lakshmi Narasimha Swamy",
-        "telugu_name": "యాదగిరిగుట్ట శ్రీ లక్ష్మీ నరసింహ స్వామి దేవాలయం",
-        "hindi_name": "यादाद्री नरसिंह स्वामी मंदिर",
-        "deity": "Sri Lakshmi Narasimha Swamy",
-        "location": "Yadadri Bhuvanagiri, Telangana",
-        "distance_km": 65,
-        "image_url": "https://images.unsplash.com/photo-1605371924599-2d0365da1ae0?w=600&auto=format&fit=crop&q=80",
-        "is_open": True,
-        "timings": "4:00 AM - 9:45 PM",
-        "sevas_summary": "Nizhabhishekam, Sudarshana Homam, Nitya Kalyanam",
-        "crowd_level": "Moderate",
-        "crowd_wait_time": "~1.2 hrs",
-        "free_stay_available": True,
-        "hotel_start_price": 1100,
-        "description": "Magnificent newly-rebuilt black granite temple architecture near Hyderabad, consecrated to Lord Narasimha."
-    }
-]
+MASTER_DATA = load_master_data()
+ORGANIZATIONS = MASTER_DATA.get("organizations", [])
+TEMPLES_RAW = MASTER_DATA.get("temples", [])
 
 SEVAS_RAW = [
     {
@@ -336,29 +280,53 @@ def get_root():
         "time": datetime.datetime.now().isoformat()
     }
 
+@app.get("/api/organizations")
+def get_organizations():
+    return ORGANIZATIONS
+
+
+def _enrich_temple(raw: Dict, lat: Optional[float] = None, lon: Optional[float] = None) -> TempleItem:
+    status_info = compute_opening_status(raw.get("regular_timings"))
+    distance_km: Optional[int] = None
+    coords = raw.get("coordinates")
+    if lat is not None and lon is not None and coords:
+        distance_km = haversine_km(lat, lon, coords["lat"], coords["lon"])
+    payload = {
+        **raw,
+        "is_open": status_info["is_open"],
+        "opening_status": status_info["opening_status"],
+        "distance_km": distance_km,
+    }
+    return TempleItem(**payload)
+
+
 @app.get("/api/temples/nearby", response_model=List[TempleItem])
 def get_nearby_temples(
     lat: Optional[float] = None,
     lon: Optional[float] = None,
-    q: Optional[str] = Query(None, description="Search by name, deity, or place")
+    q: Optional[str] = Query(None, description="Search by official name, common name, alias, deity, town, or district"),
+    category: Optional[str] = Query(None, description="Filter by deity category"),
 ):
-    results = TEMPLES
+    filtered_raw = TEMPLES_RAW
     if q:
-        query = q.lower()
-        results = [
-            t for t in results
-            if query in t.name.lower()
-            or query in t.location.lower()
-            or query in t.deity.lower()
-            or (t.telugu_name and query in t.telugu_name.lower())
+        filtered_raw = [t for t in filtered_raw if matches_temple_query(t, q)]
+    if category and category.lower() != "all":
+        cat_lower = category.lower()
+        filtered_raw = [
+            t for t in filtered_raw
+            if cat_lower in [c.lower() for c in t.get("categories", [])]
+            or cat_lower in (t.get("deity") or "").lower()
         ]
+    results = [_enrich_temple(t, lat, lon) for t in filtered_raw]
+    if lat is not None and lon is not None:
+        results.sort(key=lambda item: item.distance_km if item.distance_km is not None else 999999)
     return results
 
 @app.get("/api/temples/{temple_id}", response_model=TempleItem)
-def get_temple(temple_id: str):
-    for t in TEMPLES:
-        if t.id == temple_id:
-            return t
+def get_temple(temple_id: str, lat: Optional[float] = None, lon: Optional[float] = None):
+    for raw in TEMPLES_RAW:
+        if raw["temple_id"] == temple_id or raw["id"] == temple_id:
+            return _enrich_temple(raw, lat, lon)
     raise HTTPException(status_code=404, detail="Temple not found")
 
 @app.get("/api/sevas", response_model=List[SevaItem])
@@ -384,6 +352,16 @@ def get_cabs():
 def get_crowd_status(temple_id: str):
     for t in TEMPLES:
         if t.id == temple_id:
+            if not t.crowd_level:
+                return {
+                    "temple_id": t.id,
+                    "temple_name": t.name,
+                    "current_status": "Unavailable",
+                    "current_wait_minutes": 0,
+                    "compartments_full": 0,
+                    "best_time_to_visit": "Live crowd data not yet connected for this temple",
+                    "last_updated": "Unavailable"
+                }
             return {
                 "temple_id": t.id,
                 "temple_name": t.name,

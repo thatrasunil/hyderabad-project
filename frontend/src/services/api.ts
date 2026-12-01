@@ -1,4 +1,9 @@
-import { TempleItem, SevaItem, StayItem, CabItem, CrowdUpdate } from "@/types";
+import { TempleItem, SevaItem, StayItem, CabItem, CrowdUpdate, Coordinates } from "@/types";
+import {
+  MASTER_TEMPLES,
+  enrichTemple,
+  matchesTempleQuery,
+} from "@/data/templesMaster";
 
 // In browser, relative URL "" allows Next.js rewrite proxy to prevent CORS issues
 const API_BASE_URL = typeof window !== "undefined"
@@ -19,98 +24,7 @@ async function quickFetch(url: string, options?: RequestInit): Promise<Response>
   }
 }
 
-export const FALLBACK_TEMPLES: TempleItem[] = [
-  {
-    id: "tirumala-balaji",
-    name: "Tirumala Balaji Temple",
-    telugu_name: "తిరుమల శ్రీ వేంకటేశ్వర స్వామి దేవాలయం",
-    hindi_name: "तिरुपति बालाजी मंदिर",
-    deity: "Lord Sri Venkateswara Swamy",
-    location: "Tirumala, Tirupati, AP",
-    distance_km: 125,
-    image_url: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&auto=format&fit=crop&q=80",
-    is_open: true,
-    timings: "6:00 AM - 9:00 PM",
-    sevas_summary: "Suprabhatam, Archana, Kalyanotsavam & more",
-    crowd_level: "Moderate",
-    crowd_wait_time: "~1.5 hrs",
-    free_stay_available: true,
-    hotel_start_price: 1000,
-    description: "The sacred abode of Lord Venkateswara nestled atop the Seven Hills of Seshachalam. World's most visited holy shrine."
-  },
-  {
-    id: "kanipakam-vinayaka",
-    name: "Kanipakam Vinayaka Temple",
-    telugu_name: "కాణిపాకం వరసిద్ధి వినాయక దేవాలయం",
-    hindi_name: "కాణిపాకం వినాయక దేవాలయం",
-    deity: "Sri Varasiddhi Vinayaka Swamy",
-    location: "Kanipakam, Chittoor, AP",
-    distance_km: 70,
-    image_url: "https://images.unsplash.com/photo-1621847468516-1ed5d0df56fe?w=600&auto=format&fit=crop&q=80",
-    is_open: true,
-    timings: "5:00 AM - 9:30 PM",
-    sevas_summary: "Ganapathi Homam, Abhishekam, Sahasranamarchana",
-    crowd_level: "Low",
-    crowd_wait_time: "~45 mins",
-    free_stay_available: true,
-    hotel_start_price: 800,
-    description: "Historic temple situated in Bahuda river where the self-manifested (Swayambhu) idol of Lord Ganesha is known to grow continuously in size."
-  },
-  {
-    id: "srikalahasti-temple",
-    name: "Srikalahasti Temple",
-    telugu_name: "శ్రీకాళహస్తీశ్వర దేవాలయం",
-    hindi_name: "श्रीकालहस्ती मंदिर",
-    deity: "Sri Kalahasteeswara (Vayu Lingam)",
-    location: "Srikalahasti, Tirupati, AP",
-    distance_km: 36,
-    image_url: "https://images.unsplash.com/photo-1605371924599-2d0365da1ae0?w=600&auto=format&fit=crop&q=80",
-    is_open: true,
-    timings: "6:00 AM - 9:00 PM",
-    sevas_summary: "Rahu Ketu Sarpa Dosha Nivarana Puja, Rudrabhishekam",
-    crowd_level: "Moderate",
-    crowd_wait_time: "~1.0 hr",
-    free_stay_available: true,
-    hotel_start_price: 950,
-    description: "One of the Pancha Bhoota Sthalams representing the element of Air (Vayu). Renowned for Rahu-Ketu Sarpa Dosha Nivarana pujas."
-  },
-  {
-    id: "varaha-lakshmi-narasimha",
-    name: "Varaha Lakshmi Narasimha Temple",
-    telugu_name: "సింహాచలం వరాహ లక్ష్మీ నరసింహ స్వామి",
-    hindi_name: "वराह लक्ष्मी नरसिंह मंदिर (सिंहाचलम)",
-    deity: "Lord Sri Varaha Narasimha",
-    location: "Simhachalam, Visakhapatnam, AP",
-    distance_km: 110,
-    image_url: "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=600&auto=format&fit=crop&q=80",
-    is_open: true,
-    timings: "7:00 AM - 8:30 PM",
-    sevas_summary: "Nitya Kalyanam, Chandana Lepana Darshan, Astottara",
-    crowd_level: "Low",
-    crowd_wait_time: "~30 mins",
-    free_stay_available: false,
-    hotel_start_price: 1200,
-    description: "Ancient hill temple where the Lord is continuously covered in sandalwood paste, showing his true form only on Akshaya Tritiya."
-  },
-  {
-    id: "yadagirigutta-narasimha",
-    name: "Yadagirigutta Sri Lakshmi Narasimha Swamy",
-    telugu_name: "యాదగిరిగుట్ట శ్రీ లక్ష్మీ నరసింహ స్వామి దేవాలయం",
-    hindi_name: "यादाद्री नरसिंह स्वामी मंदिर",
-    deity: "Sri Lakshmi Narasimha Swamy",
-    location: "Yadadri Bhuvanagiri, Telangana",
-    distance_km: 65,
-    image_url: "https://images.unsplash.com/photo-1605371924599-2d0365da1ae0?w=600&auto=format&fit=crop&q=80",
-    is_open: true,
-    timings: "4:00 AM - 9:45 PM",
-    sevas_summary: "Nizhabhishekam, Sudarshana Homam, Nitya Kalyanam",
-    crowd_level: "Moderate",
-    crowd_wait_time: "~1.2 hrs",
-    free_stay_available: true,
-    hotel_start_price: 1100,
-    description: "Magnificent newly-rebuilt black granite temple architecture near Hyderabad, consecrated to Lord Narasimha."
-  }
-];
+export const FALLBACK_TEMPLES: TempleItem[] = MASTER_TEMPLES;
 
 export const FALLBACK_SEVAS: SevaItem[] = [
   {
@@ -246,18 +160,34 @@ export const FALLBACK_CABS: CabItem[] = [
   }
 ];
 
-export async function fetchNearbyTemples(query?: string): Promise<TempleItem[]> {
+export async function fetchNearbyTemples(
+  query?: string,
+  userCoords?: Coordinates | null
+): Promise<TempleItem[]> {
   try {
-    const url = query ? `${API_BASE_URL}/api/temples/nearby?q=${encodeURIComponent(query)}` : `${API_BASE_URL}/api/temples/nearby`;
+    const params = new URLSearchParams();
+    if (query) params.append("q", query);
+    if (userCoords) {
+      params.append("lat", String(userCoords.lat));
+      params.append("lon", String(userCoords.lon));
+    }
+    const qs = params.toString();
+    const url = qs
+      ? `${API_BASE_URL}/api/temples/nearby?${qs}`
+      : `${API_BASE_URL}/api/temples/nearby`;
     const res = await quickFetch(url);
     if (!res.ok) throw new Error("API call failed");
-    return await res.json();
+    const items: TempleItem[] = await res.json();
+    return items.map((t) => enrichTemple(t, userCoords));
   } catch {
+    let result = FALLBACK_TEMPLES.map((t) => enrichTemple(t, userCoords));
     if (query) {
-      const q = query.toLowerCase();
-      return FALLBACK_TEMPLES.filter(t => t.name.toLowerCase().includes(q) || t.location.toLowerCase().includes(q) || t.deity.toLowerCase().includes(q));
+      result = result.filter((t) => matchesTempleQuery(t, query));
     }
-    return FALLBACK_TEMPLES;
+    if (userCoords) {
+      result.sort((a, b) => (a.distance_km ?? 999999) - (b.distance_km ?? 999999));
+    }
+    return result;
   }
 }
 

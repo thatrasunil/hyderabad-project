@@ -6,8 +6,8 @@
 ## 📌 Project Overview
 - **Project Name**: TirthaSahayak (తీర్థసహాయక్ / तीर्थसहायक)
 - **Tagline**: *Plan • Pray • Proceed*
-- **Description**: A smart pilgrim companion platform for South Indian temple visits (Tirumala Balaji, Kanipakam, Srikalahasti, Simhachalam, Yadagirigutta). Combines real-time queue sensing, seva booking, satram/hotel lodging, and pilgrim cabs with rich cultural immersion (multilingual support, virtual darshan, synthesized temple bells).
-- **Repository Root**: `E:\Projects\Darshan\hyderabad-project` (Relative to workspace)
+- **Description**: A smart pilgrim companion platform for South Indian temple visits across Andhra Pradesh and Telangana (36 verified/curated shrines including Tirumala Balaji, Kanipakam, Srikalahasti, Srisailam, Simhachalam, Yadagirigutta, and more). Combines real-time IST opening status, geolocation-based Haversine distance sorting, live queue sensing, seva booking, satram/hotel lodging, pilgrim cabs, curated pilgrimage circuits, and rich cultural immersion (multilingual search, virtual darshan, synthesized temple bells).
+- **Repository Root**: Workspace root (`hyderabad-project/`, portable via relative paths & `$PSScriptRoot`)
 
 ---
 
@@ -36,34 +36,43 @@ hyderabad-project/
 ├── README.md                       # Project overview and running instructions
 ├── start.ps1                       # Automated Windows launcher (Venv setup + Backend + Frontend)
 ├── backend/
-│   ├── main.py                     # FastAPI server, Pydantic schemas, mock datasets & routes
+│   ├── main.py                     # FastAPI v2.0.0 server, Pydantic v2 schemas, routes & mock sevas/stays/cabs
+│   ├── temples_data.py             # Shared master JSON loader, Haversine distance, IST status & query matcher
 │   └── requirements.txt            # Python dependencies (fastapi, uvicorn[standard], pydantic)
 └── frontend/
-    ├── next.config.ts              # Next.js config with reverse proxy rewrites (/api/:path* -> :8000)
+    ├── next.config.ts              # Reverse proxy (/api/:path* -> :8000) & ngrok/ALLOWED_DEV_ORIGINS config
     ├── package.json                # Frontend dependencies and run scripts
     ├── tsconfig.json               # TypeScript configuration
     └── src/
         ├── app/
         │   ├── globals.css         # CSS theme variables, fonts, and scrollbar utilities
         │   ├── layout.tsx          # Root HTML layout and metadata
-        │   └── page.tsx            # Main stateful screen coordinator
+        │   └── page.tsx            # Main stateful screen coordinator (mobile + desktop + geolocation)
         ├── components/
-        │   ├── BottomNav.tsx       # Bottom navigation tabs (Home, Temples, Sevas, Stays, Cabs)
+        │   ├── BottomNav.tsx       # Mobile bottom navigation tabs (Home, Temples, Sevas, Stays, Cabs)
         │   ├── CabsCard.tsx        # Cabs preview widget
+        │   ├── CircuitsTabScreen.tsx # Curated multi-temple Pilgrimage Circuits itineraries
+        │   ├── DesktopHeader.tsx   # Sticky desktop top bar with global search, GPS status & bell chime
+        │   ├── DesktopHome.tsx     # Full-width desktop Sacred Dashboard & quick-glance widgets
+        │   ├── DesktopSidebar.tsx  # Collapsible desktop navigation sidebar (incl. Circuits & Crowd)
         │   ├── Drawers.tsx         # Notification drawer & Helpline/Dress-code drawer
         │   ├── FamousTemplesCarousel.tsx # Horizontal snap-slider for nearby temples
         │   ├── FeaturedTempleCard.tsx # Detailed card for top temple (Tirumala Balaji)
-        │   ├── MobileFrame.tsx     # iPhone 16 Pro chassis mockup container
+        │   ├── MobileFrame.tsx     # Responsive wrapper (iPhone 16 Pro chassis on mobile, full-width on md+)
         │   ├── PilgrimHero.tsx     # Hero banner, search bar & quick counters
         │   ├── PilgrimViews.tsx    # Live Crowd modal & Seva booking modal
         │   ├── SmartPilgrimCards.tsx # Satram, Hotel, and Queue highlight grid
-        │   ├── TabScreens.tsx      # Tab views (TemplesTabScreen, SevasTabScreen, etc.)
-        │   ├── TirthaHeader.tsx    # Brand bar, Gopuram logo, Menu & Notification bell
-        │   └── VirtualDarshanModal.tsx # Interactive darshan modal with bell chime
+        │   ├── TabScreens.tsx      # Tab views (Temples, Sevas, Stays, Cabs & re-exported Circuits)
+        │   ├── TirthaHeader.tsx    # Mobile brand bar, Gopuram logo, Menu & Notification bell
+        │   └── VirtualDarshanModal.tsx # Interactive darshan modal with bell chime & image attribution
+        ├── data/
+        │   ├── temples_master.json # Single-source-of-truth dataset (36 temples & managing organizations)
+        │   ├── templesMaster.ts    # Client-side Haversine, IST opening status, categories & SVG fallback
+        │   └── templeImages.ts     # Verified Wikimedia Commons image URLs, licences & attribution metadata
         ├── services/
         │   └── api.ts              # API fetch functions with quickFetch timeout & fallback data
         ├── types/
-        │   └── index.ts            # Shared TypeScript contracts (TempleItem, SevaItem, etc.)
+        │   └── index.ts            # Shared TypeScript contracts (TempleItem, Coordinates, OpeningStatus, etc.)
         └── utils/
             └── audio.ts            # Web Audio API 5-harmonic brass bell synthesizer
 ```
@@ -72,16 +81,17 @@ hyderabad-project/
 
 ## 🌐 API & Data Contracts
 
-All backend routes are prefixed with `/api` and auto-documented via Swagger at `http://127.0.0.1:8000/docs`:
+All backend routes are prefixed with `/api` and auto-documented via Swagger at `http://127.0.0.1:8000/docs` (FastAPI `v2.0.0`):
 
 1. `GET /` — Health check & server status.
-2. `GET /api/temples/nearby?q={query}` — Nearby temples with search filtering across English, Telugu, deity, or location.
-3. `GET /api/temples/{temple_id}` — Detailed temple record.
-4. `GET /api/sevas?temple_id={id}` — Available sevas, timings, and ticket prices.
-5. `GET /api/stays?temple_id={id}&stay_type={type}` — Free satrams, cottages, and verified budget hotels.
-6. `GET /api/cabs` — Pilgrim taxi operators, vehicle types, capacity, and rate/km.
-7. `GET /api/crowd/{temple_id}` — Live queue wait times, compartments full, and best time to visit.
-8. `POST /api/book` — Instant booking generator returning unique ticket ID (`TS-<timestamp>`).
+2. `GET /api/organizations` — Managing temple authorities/trusts from `temples_master.json`.
+3. `GET /api/temples/nearby?lat={lat}&lon={lon}&q={query}&category={cat}` — Nearby temples enriched with live IST `opening_status` (`open`, `closed`, `unverified`) and Haversine `distance_km` (sorted by distance when `lat`/`lon` are provided), with search across English, Telugu, Hindi, aliases, deity, town, or district, plus deity `category` filtering.
+4. `GET /api/temples/{temple_id}?lat={lat}&lon={lon}` — Detailed temple record with `verification_status`, `coordinates`, `managing_authority`, and optional Haversine distance.
+5. `GET /api/sevas?temple_id={id}` — Available sevas, timings, and ticket prices.
+6. `GET /api/stays?temple_id={id}&stay_type={type}` — Free satrams, cottages, and verified budget hotels.
+7. `GET /api/cabs` — Pilgrim taxi operators, vehicle types, capacity, and rate/km.
+8. `GET /api/crowd/{temple_id}` — Live queue wait times, compartments full, and best time to visit (returns `Unavailable` cleanly when `crowd_level` is not connected for a temple).
+9. `POST /api/book` — Instant booking generator returning unique ticket ID (`TS-<timestamp>`).
 
 ---
 
@@ -102,6 +112,19 @@ All backend routes are prefixed with `/api` and auto-documented via Swagger at `
    - Increased top spacing in `TirthaHeader.tsx` to `pt-6 sm:pt-7` (24–28px) so the menu icon and bell badge do not collide with the curved screen border or phone status bar.
 7. **CORS Flexibility for LAN**:
    - Configured `allow_origin_regex=r".*"` with `allow_credentials=True` in `backend/main.py` so mobile devices on any local network subnet (10.x, 192.168.x, 172.x) can connect.
+8. **Unified Master Temple Dataset (`temples_master.json`)**:
+   - Consolidated 36 temples and managing organizations into `frontend/src/data/temples_master.json` as the single source of truth shared by both `backend/temples_data.py` and `frontend/src/data/templesMaster.ts`.
+   - Added `verification_status` (`verified`, `pending_verification`, `needs_confirmation`), multilingual names (`telugu_name`, `hindi_name`), `aliases`, and `coordinates`.
+9. **Real-Time IST Opening Status & Haversine Geolocation**:
+   - Both `backend/temples_data.py` and `frontend/src/data/templesMaster.ts` compute `is_open` / `opening_status` (`open`, `closed`, `unverified`) against IST (`UTC+05:30`) instead of hardcoding open states.
+   - `frontend/src/app/page.tsx` requests `navigator.geolocation` on mount and passes `userCoords` to compute/sort Haversine `distance_km` without fabricating distances if permission is denied.
+10. **Adaptive Desktop Layout & Pilgrimage Circuits**:
+    - `MobileFrame.tsx` preserves the iPhone 16 Pro chassis on mobile (`< md`) while expanding to a full-width desktop shell (`md+`) with `DesktopSidebar.tsx` (collapsible), `DesktopHeader.tsx` (sticky search + GPS indicator), and `DesktopHome.tsx` (Sacred Dashboard).
+    - Added `CircuitsTabScreen.tsx` (`circuits` tab) for curated multi-temple itineraries (Tirupati Divine Triad, Nallamala & Rayalaseema Sacred Trail, Coastal Andhra Shakti & Narasimha Circuit).
+11. **Verified Wikimedia Attribution & Offline SVG Fallback**:
+    - `frontend/src/data/templeImages.ts` tracks Wikimedia Commons image URLs, creators, licences, and attribution metadata, with an inline SVG `FALLBACK_TEMPLE_IMAGE` on image load failure.
+12. **Dev Tunneling Support (`allowedDevOrigins`)**:
+    - `frontend/next.config.ts` sets `devIndicators: false` and allows `*.ngrok-free.app`, `*.ngrok-free.dev`, `*.ngrok.app`, `*.ngrok.io`, `*.ngrok.dev`, plus `ALLOWED_DEV_ORIGINS` env var.
 
 ---
 

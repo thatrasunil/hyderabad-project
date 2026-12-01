@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { TempleItem } from "@/types";
 import { MapPin, Flame } from "lucide-react";
+import { FALLBACK_TEMPLE_IMAGE } from "@/data/templesMaster";
 
 interface FamousTemplesCarouselProps {
   temples: TempleItem[];
@@ -68,7 +69,7 @@ export const FamousTemplesCarousel: React.FC<FamousTemplesCarouselProps> = ({
         className="flex gap-2.5 overflow-x-auto no-scrollbar scroll-smooth pb-1 pt-0.5"
         style={{ scrollSnapType: "x mandatory" }}
       >
-        {temples.map((temple, idx) => {
+        {temples.slice(0, 10).map((temple) => {
           const title = getSplitTitle(temple);
           return (
             <div
@@ -82,6 +83,12 @@ export const FamousTemplesCarousel: React.FC<FamousTemplesCarouselProps> = ({
                 <img
                   src={temple.image_url}
                   alt={temple.name}
+                  onError={(e) => {
+                    const img = e.currentTarget;
+                    if (img.src !== FALLBACK_TEMPLE_IMAGE) {
+                      img.src = FALLBACK_TEMPLE_IMAGE;
+                    }
+                  }}
                   className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                 />
               </div>
@@ -97,10 +104,17 @@ export const FamousTemplesCarousel: React.FC<FamousTemplesCarouselProps> = ({
                   </p>
                 </div>
 
-                <div className="flex items-center gap-1 mt-1 text-[9.5px] text-[#C2410C] font-semibold">
-                  <MapPin className="w-3 h-3 text-[#C2410C] stroke-[2.2]" />
-                  <span>({temple.distance_km} km)</span>
-                </div>
+                {temple.distance_km != null ? (
+                  <div className="flex items-center gap-1 mt-1 text-[9.5px] text-[#C2410C] font-semibold">
+                    <MapPin className="w-3 h-3 text-[#C2410C] stroke-[2.2]" />
+                    <span>({temple.distance_km} km)</span>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-1 mt-1 text-[9px] text-stone-500 font-medium truncate">
+                    <MapPin className="w-3 h-3 text-[#C2410C] stroke-[2.2] flex-shrink-0" />
+                    <span className="truncate">{temple.village_or_town}</span>
+                  </div>
+                )}
               </div>
             </div>
           );

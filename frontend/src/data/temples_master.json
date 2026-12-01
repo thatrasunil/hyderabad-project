@@ -1,0 +1,1496 @@
+{
+  "organizations": [
+    {
+      "organization_id": "ttd",
+      "name": "Tirumala Tirupati Devasthanams",
+      "abbreviation": "TTD",
+      "type": "Administrative Organization",
+      "managed_temple_ids": [
+        "tirumala-balaji",
+        "govindaraja-swamy-tirupati",
+        "padmavathi-ammavari-tiruchanur"
+      ],
+      "official_source_url": "https://www.tirumala.org/"
+    }
+  ],
+  "temples": [
+    {
+      "temple_id": "tirumala-balaji",
+      "id": "tirumala-balaji",
+      "official_name": "Sri Venkateswara Swamy Temple, Tirumala",
+      "display_name": "Tirumala Venkateswara Temple",
+      "name": "Tirumala Venkateswara Temple",
+      "telugu_name": "తిరుమల శ్రీ వేంకటేశ్వర స్వామి దేవాలయం",
+      "hindi_name": "तिरुपति बालाजी मंदिर",
+      "aliases": [
+        "Tirumala Balaji Temple",
+        "Tirupati Balaji",
+        "Sri Venkateswara Temple",
+        "Tirumala",
+        "TTD Tirumala"
+      ],
+      "deity": "Lord Sri Venkateswara Swamy",
+      "village_or_town": "Tirumala",
+      "district": "Tirupati",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Tirumala, Tirupati, Andhra Pradesh",
+      "image": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&auto=format&fit=crop&q=80",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Tirumala_Venkateswara_Temple%2C_Tirupati_%2823710086864%29.jpg/960px-Tirumala_Venkateswara_Temple%2C_Tirupati_%2823710086864%29.jpg",
+      "regular_timings": "6:00 AM - 9:00 PM",
+      "timings": "6:00 AM - 9:00 PM",
+      "special_timings": "Suprabhatam 3:00 AM - 4:00 AM; special festival schedules vary",
+      "sevas": [
+        "Suprabhatam",
+        "Archana",
+        "Kalyanotsavam",
+        "Thomala Seva"
+      ],
+      "sevas_summary": "Suprabhatam, Archana, Kalyanotsavam & more",
+      "categories": [
+        "venkateswara",
+        "vishnu"
+      ],
+      "coordinates": {
+        "lat": 13.6833,
+        "lon": 79.3472
+      },
+      "managing_authority": "Tirumala Tirupati Devasthanams (TTD)",
+      "parent_temple_complex_id": null,
+      "verification_status": "verified",
+      "verification_note": null,
+      "official_source_url": "https://www.tirumala.org/",
+      "last_verified_at": "2026-12-01",
+      "crowd_level": "Moderate",
+      "crowd_wait_time": "~1.5 hrs",
+      "free_stay_available": true,
+      "hotel_start_price": 1000,
+      "description": "The sacred abode of Lord Venkateswara nestled atop the Seven Hills of Seshachalam. World's most visited holy shrine."
+    },
+    {
+      "temple_id": "govindaraja-swamy-tirupati",
+      "id": "govindaraja-swamy-tirupati",
+      "official_name": "Sri Govindarajaswami Temple, Tirupati",
+      "display_name": "Govindaraja Swamy Temple",
+      "name": "Govindaraja Swamy Temple",
+      "telugu_name": "శ్రీ గోవిందరాజస్వామి దేవాలయం, తిరుపతి",
+      "aliases": [
+        "Govindarajaswami Temple",
+        "Tirupati Govindaraja Temple",
+        "Sri Govindaraja Swamy Temple"
+      ],
+      "deity": "Lord Sri Govindaraja Swamy (Lord Vishnu)",
+      "village_or_town": "Tirupati",
+      "district": "Tirupati",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Tirupati, Tirupati, Andhra Pradesh",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Govindaraja_Swamy_Temple_Gopuram_Tirupati.jpg/640px-Govindaraja_Swamy_Temple_Gopuram_Tirupati.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Side_view_Govindaraja_swamy_Gopuram_Tirupati.JPG/960px-Side_view_Govindaraja_swamy_Gopuram_Tirupati.JPG",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with TTD)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details available at TTD portal",
+      "categories": [
+        "vishnu",
+        "venkateswara"
+      ],
+      "coordinates": {
+        "lat": 13.6288,
+        "lon": 79.4192
+      },
+      "managing_authority": "Tirumala Tirupati Devasthanams (TTD)",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": "https://www.tirumala.org/",
+      "last_verified_at": "2026-12-01",
+      "description": "Historic Vaishnavite temple in the heart of Tirupati city managed by TTD, consecrated to Lord Govindaraja Swamy."
+    },
+    {
+      "temple_id": "padmavathi-ammavari-tiruchanur",
+      "id": "padmavathi-ammavari-tiruchanur",
+      "official_name": "Sri Padmavathi Ammavari Temple, Tiruchanur",
+      "display_name": "Padmavathi Ammavari Temple",
+      "name": "Padmavathi Ammavari Temple",
+      "telugu_name": "శ్రీ పద్మావతి అమ్మవారి దేవాలయం, తిరుచానూరు",
+      "aliases": [
+        "Tiruchanur Padmavathi Temple",
+        "Alamelu Mangapuram Temple",
+        "Sri Padmavathi Temple"
+      ],
+      "deity": "Goddess Sri Padmavathi Devi (Alamelu Manga)",
+      "village_or_town": "Tiruchanur",
+      "district": "Tirupati",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Tiruchanur, Tirupati, Andhra Pradesh",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Padmavathi_Temple_Tiruchanur.jpg/640px-Padmavathi_Temple_Tiruchanur.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Padmavathi_Ammavari_Temple.JPG/960px-Padmavathi_Ammavari_Temple.JPG",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with TTD)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details available at TTD portal",
+      "categories": [
+        "shakti"
+      ],
+      "coordinates": {
+        "lat": 13.6058,
+        "lon": 79.4508
+      },
+      "managing_authority": "Tirumala Tirupati Devasthanams (TTD)",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": "https://www.tirumala.org/",
+      "last_verified_at": "2026-12-01",
+      "description": "Sacred shrine of Goddess Padmavathi Devi, consort of Lord Venkateswara, located at Tiruchanur near Tirupati."
+    },
+    {
+      "temple_id": "srikalahasti-temple",
+      "id": "srikalahasti-temple",
+      "official_name": "Sri Kalahasteeswara Swamy Devasthanam",
+      "display_name": "Srikalahasti Temple",
+      "name": "Srikalahasti Temple",
+      "telugu_name": "శ్రీకాళహస్తీశ్వర దేవాలయం",
+      "hindi_name": "श्रीकालहस्ती मंदिर",
+      "aliases": [
+        "Sri Kalahasteeswara Temple",
+        "Srikalahasti",
+        "Vayu Lingam",
+        "Rahu Ketu Temple"
+      ],
+      "deity": "Sri Kalahasteeswara Swamy (Lord Shiva - Vayu Lingam) & Sri Gnana Prasunambika Devi",
+      "village_or_town": "Srikalahasti",
+      "district": "Tirupati",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Srikalahasti, Tirupati, Andhra Pradesh",
+      "image": "https://images.unsplash.com/photo-1605371924599-2d0365da1ae0?w=600&auto=format&fit=crop&q=80",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Sri_Kala_Hasti.jpg/960px-Sri_Kala_Hasti.jpg",
+      "regular_timings": "6:00 AM - 9:00 PM",
+      "timings": "6:00 AM - 9:00 PM",
+      "special_timings": null,
+      "sevas": [
+        "Rahu Ketu Sarpa Dosha Nivarana Puja",
+        "Rudrabhishekam"
+      ],
+      "sevas_summary": "Rahu Ketu Sarpa Dosha Nivarana Puja, Rudrabhishekam",
+      "categories": [
+        "shiva",
+        "shakti"
+      ],
+      "coordinates": {
+        "lat": 13.7498,
+        "lon": 79.6984
+      },
+      "managing_authority": "Endowments Department, Andhra Pradesh",
+      "parent_temple_complex_id": null,
+      "verification_status": "verified",
+      "verification_note": null,
+      "official_source_url": "https://srikalahastitemple.ap.gov.in/",
+      "last_verified_at": "2026-12-01",
+      "crowd_level": "Moderate",
+      "crowd_wait_time": "~1.0 hr",
+      "free_stay_available": true,
+      "hotel_start_price": 950,
+      "description": "One of the Pancha Bhoota Sthalams representing the element of Air (Vayu). Renowned for Rahu-Ketu Sarpa Dosha Nivarana pujas."
+    },
+    {
+      "temple_id": "kanipakam-vinayaka",
+      "id": "kanipakam-vinayaka",
+      "official_name": "Sri Varasiddhi Vinayaka Swamy Devasthanam, Kanipakam",
+      "display_name": "Kanipakam Vinayaka Temple",
+      "name": "Kanipakam Vinayaka Temple",
+      "telugu_name": "కాణిపాకం వరసిద్ధి వినాయక దేవాలయం",
+      "hindi_name": "కాణిపాకం వినాయక దేవాలయం",
+      "aliases": [
+        "Kanipakam",
+        "Vinayaka Temple",
+        "Varasiddhi Vinayaka",
+        "Sri Varasiddhi Vinayaka Swamy Temple"
+      ],
+      "deity": "Sri Varasiddhi Vinayaka Swamy (Lord Ganesha)",
+      "village_or_town": "Kanipakam",
+      "district": "Chittoor",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Kanipakam, Chittoor, Andhra Pradesh",
+      "image": "https://images.unsplash.com/photo-1621847468516-1ed5d0df56fe?w=600&auto=format&fit=crop&q=80",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Kanipakam_Temple.jpg/960px-Kanipakam_Temple.jpg",
+      "regular_timings": "5:00 AM - 9:30 PM",
+      "timings": "5:00 AM - 9:30 PM",
+      "special_timings": null,
+      "sevas": [
+        "Ganapathi Homam",
+        "Abhishekam",
+        "Sahasranamarchana"
+      ],
+      "sevas_summary": "Ganapathi Homam, Abhishekam, Sahasranamarchana",
+      "categories": [
+        "ganesha"
+      ],
+      "coordinates": {
+        "lat": 13.2818,
+        "lon": 79.0279
+      },
+      "managing_authority": "Endowments Department, Andhra Pradesh",
+      "parent_temple_complex_id": null,
+      "verification_status": "verified",
+      "verification_note": null,
+      "official_source_url": "https://kanipakamtemple.ap.gov.in/",
+      "last_verified_at": "2026-12-01",
+      "crowd_level": "Low",
+      "crowd_wait_time": "~45 mins",
+      "free_stay_available": true,
+      "hotel_start_price": 800,
+      "description": "Historic temple situated on the Bahuda river where the self-manifested (Swayambhu) idol of Lord Ganesha is revered."
+    },
+    {
+      "temple_id": "arunachaleswarar-tiruvannamalai",
+      "id": "arunachaleswarar-tiruvannamalai",
+      "official_name": "Arulmigu Arunachaleswarar Temple, Tiruvannamalai",
+      "display_name": "Arunachaleswarar Temple",
+      "name": "Arunachaleswarar Temple",
+      "aliases": [
+        "Annamalaiyar Temple",
+        "Tiruvannamalai Temple",
+        "Arunachalam",
+        "Agni Lingam"
+      ],
+      "deity": "Lord Arunachaleswarar (Lord Shiva - Agni Lingam) & Goddess Unnamulai Amman",
+      "village_or_town": "Tiruvannamalai",
+      "district": "Tiruvannamalai",
+      "state": "Tamil Nadu",
+      "country": "India",
+      "location": "Tiruvannamalai, Tiruvannamalai, Tamil Nadu",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tiruvannamalai_Annamalaiyar_Temple_Gopuram.jpg/640px-Tiruvannamalai_Annamalaiyar_Temple_Gopuram.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Thiruvannamalai%2C_Arunachalesvara_Temple%2C_Annamalaiyar_Temple%2C_India.jpg/960px-Thiruvannamalai%2C_Arunachalesvara_Temple%2C_Annamalaiyar_Temple%2C_India.jpg",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with HR&CE)",
+      "special_timings": "Girivalam & Karthigai Deepam special schedules apply",
+      "sevas": [],
+      "sevas_summary": "Seva details available at official temple portal",
+      "categories": [
+        "shiva",
+        "shakti"
+      ],
+      "coordinates": {
+        "lat": 12.2319,
+        "lon": 79.0677
+      },
+      "managing_authority": "Tamil Nadu Hindu Religious & Charitable Endowments (HR&CE)",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": "https://arunachaleswarartemple.tnhrce.in/",
+      "last_verified_at": "2026-12-01",
+      "description": "Pancha Bhoota Sthalam representing Fire (Agni) at the foot of Arunachala Hill in Tiruvannamalai, Tamil Nadu."
+    },
+    {
+      "temple_id": "srisailam-mallikarjuna",
+      "id": "srisailam-mallikarjuna",
+      "official_name": "Sri Bhramaramba Mallikarjuna Swamy Devasthanam, Srisailam",
+      "display_name": "Srisailam Mallikarjuna Temple",
+      "name": "Srisailam Mallikarjuna Temple",
+      "aliases": [
+        "Srisailam Temple",
+        "Mallikarjuna Swamy Temple",
+        "Bhramaramba Devi Temple",
+        "Srisailam Jyotirlinga"
+      ],
+      "deity": "Sri Mallikarjuna Swamy (Lord Shiva) & Sri Bhramaramba Devi",
+      "village_or_town": "Srisailam",
+      "district": "Nandyal",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Srisailam, Nandyal, Andhra Pradesh",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Srisailam_Temple_Gopuram.jpg/640px-Srisailam_Temple_Gopuram.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Srisailam-temple-entrance.jpg/960px-Srisailam-temple-entrance.jpg",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Srisailam Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details available at Srisailam Devasthanam",
+      "categories": [
+        "shiva",
+        "shakti"
+      ],
+      "coordinates": {
+        "lat": 16.0736,
+        "lon": 78.8686
+      },
+      "managing_authority": "Sri Bhramaramba Mallikarjuna Swamy Devasthanam",
+      "parent_temple_complex_id": "srisailam-complex",
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": "https://www.srisailadevasthanam.org/",
+      "last_verified_at": "2026-12-01",
+      "description": "Sacred temple complex housing both Sri Mallikarjuna Swamy Jyotirlinga and Sri Bhramaramba Devi Shakti Peetha in the Nallamala hills."
+    },
+    {
+      "temple_id": "yadagirigutta-narasimha",
+      "id": "yadagirigutta-narasimha",
+      "official_name": "Sri Lakshmi Narasimha Swamy Devasthanam, Yadagirigutta",
+      "display_name": "Yadadri Lakshmi Narasimha Temple",
+      "name": "Yadadri Lakshmi Narasimha Temple",
+      "telugu_name": "యాదగిరిగుట్ట శ్రీ లక్ష్మీ నరసింహ స్వామి దేవాలయం",
+      "hindi_name": "यादाद्री नरसिंह स्वामी मंदिर",
+      "aliases": [
+        "Yadagirigutta Temple",
+        "Yadadri Temple",
+        "Yadagirigutta Sri Lakshmi Narasimha Swamy"
+      ],
+      "deity": "Sri Lakshmi Narasimha Swamy (Lord Vishnu)",
+      "village_or_town": "Yadagirigutta",
+      "district": "Yadadri Bhuvanagiri",
+      "state": "Telangana",
+      "country": "India",
+      "location": "Yadagirigutta, Yadadri Bhuvanagiri, Telangana",
+      "image": "https://images.unsplash.com/photo-1605371924599-2d0365da1ae0?w=600&auto=format&fit=crop&q=80",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Yadagirigutta_temple_main_Gopuram.jpg/960px-Yadagirigutta_temple_main_Gopuram.jpg",
+      "regular_timings": "4:00 AM - 9:45 PM",
+      "timings": "4:00 AM - 9:45 PM",
+      "special_timings": null,
+      "sevas": [
+        "Nizhabhishekam",
+        "Sudarshana Homam",
+        "Nitya Kalyanam"
+      ],
+      "sevas_summary": "Nizhabhishekam, Sudarshana Homam, Nitya Kalyanam",
+      "categories": [
+        "vishnu"
+      ],
+      "coordinates": {
+        "lat": 17.5881,
+        "lon": 78.9439
+      },
+      "managing_authority": "Yadadri Temple Development Authority / Endowments Telangana",
+      "parent_temple_complex_id": null,
+      "verification_status": "verified",
+      "verification_note": null,
+      "official_source_url": "https://yadadritemple.telangana.gov.in/",
+      "last_verified_at": "2026-12-01",
+      "crowd_level": "Moderate",
+      "crowd_wait_time": "~1.2 hrs",
+      "free_stay_available": true,
+      "hotel_start_price": 1100,
+      "description": "Magnificent black-granite hilltop temple near Hyderabad consecrated to Sri Lakshmi Narasimha Swamy."
+    },
+    {
+      "temple_id": "bhadrachalam-rama",
+      "id": "bhadrachalam-rama",
+      "official_name": "Sri Sita Ramachandra Swamy Devasthanam, Bhadrachalam",
+      "display_name": "Bhadrachalam Rama Temple",
+      "name": "Bhadrachalam Rama Temple",
+      "aliases": [
+        "Bhadrachalam Temple",
+        "Bhadradri",
+        "Sita Ramachandra Swamy Temple"
+      ],
+      "deity": "Lord Sri Sita Ramachandra Swamy (Lord Vishnu)",
+      "village_or_town": "Bhadrachalam",
+      "district": "Bhadradri Kothagudem",
+      "state": "Telangana",
+      "country": "India",
+      "location": "Bhadrachalam, Bhadradri Kothagudem, Telangana",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Bhadrachalam_Temple.jpg/640px-Bhadrachalam_Temple.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Bhadrachalam_temple_04122016.jpg/960px-Bhadrachalam_temple_04122016.jpg",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Bhadrachalam Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details available at Devasthanam portal",
+      "categories": [
+        "vishnu"
+      ],
+      "coordinates": {
+        "lat": 17.6685,
+        "lon": 80.8936
+      },
+      "managing_authority": "Endowments Department, Telangana",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": "https://bhadrachalamtemple.telangana.gov.in/",
+      "last_verified_at": "2026-12-01",
+      "description": "Revered temple on the banks of the Godavari river dedicated to Lord Rama, Sita, and Lakshmana."
+    },
+    {
+      "temple_id": "kanaka-durga-vijayawada",
+      "id": "kanaka-durga-vijayawada",
+      "official_name": "Sri Durga Malleswara Swamy Varla Devasthanam, Vijayawada",
+      "display_name": "Kanaka Durga Temple",
+      "name": "Kanaka Durga Temple",
+      "aliases": [
+        "Indrakeeladri Temple",
+        "Vijayawada Durga Temple",
+        "Durga Malleswara Temple"
+      ],
+      "deity": "Goddess Sri Kanaka Durga & Sri Malleswara Swamy",
+      "village_or_town": "Vijayawada",
+      "district": "NTR",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Vijayawada, NTR, Andhra Pradesh",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Kanaka_Durga_Temple_Vijayawada.jpg/640px-Kanaka_Durga_Temple_Vijayawada.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Vijayawada_Kanaka_Durga_Temple_-_Gali_Gopuram.jpg/960px-Vijayawada_Kanaka_Durga_Temple_-_Gali_Gopuram.jpg",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details available at Kanaka Durga Devasthanam",
+      "categories": [
+        "shakti",
+        "shiva"
+      ],
+      "coordinates": {
+        "lat": 16.5151,
+        "lon": 80.6061
+      },
+      "managing_authority": "Endowments Department, Andhra Pradesh",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": "https://kanakadurgamma.org/",
+      "last_verified_at": "2026-12-01",
+      "description": "Iconic hilltop Shakti shrine on Indrakeeladri overlooking the Krishna river in Vijayawada."
+    },
+    {
+      "temple_id": "jogulamba-alampur",
+      "id": "jogulamba-alampur",
+      "official_name": "Sri Jogulamba Bala Brahmeswara Swamy Temple, Alampur",
+      "display_name": "Jogulamba Temple",
+      "name": "Jogulamba Temple",
+      "aliases": [
+        "Alampur Jogulamba Temple",
+        "Bala Brahmeswara Swamy Temple",
+        "Alampur Navabrahma Temples"
+      ],
+      "deity": "Goddess Sri Jogulamba Devi & Sri Bala Brahmeswara Swamy",
+      "village_or_town": "Alampur",
+      "district": "Jogulamba Gadwal",
+      "state": "Telangana",
+      "country": "India",
+      "location": "Alampur, Jogulamba Gadwal, Telangana",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Alampur_Navabrahma_Temples.jpg/640px-Alampur_Navabrahma_Temples.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Jogulamba_temple_gopuram_alampur.JPG/960px-Jogulamba_temple_gopuram_alampur.JPG",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details unavailable",
+      "categories": [
+        "shakti",
+        "shiva"
+      ],
+      "coordinates": {
+        "lat": 15.8778,
+        "lon": 78.1336
+      },
+      "managing_authority": "Endowments Department, Telangana",
+      "parent_temple_complex_id": "alampur-complex",
+      "verification_status": "pending_verification",
+      "verification_note": "Alampur temple complex includes both Sri Jogulamba Devi (Shakti Peetha) and Sri Bala Brahmeswara Swamy shrines.",
+      "official_source_url": null,
+      "last_verified_at": "2026-12-01",
+      "description": "Ancient Chalukyan temple destination at the confluence of Tungabhadra and Krishna rivers, housing Jogulamba Devi and Bala Brahmeswara Swamy shrines."
+    },
+    {
+      "temple_id": "pithapuram-temples",
+      "id": "pithapuram-temples",
+      "official_name": "Sri Kukkuteswara Swamy Temple and Sri Puruhutika Devi Temple, Pithapuram",
+      "display_name": "Pithapuram Temples",
+      "name": "Pithapuram Temples",
+      "aliases": [
+        "Kukkuteswara Swamy Temple",
+        "Puruhutika Devi Temple",
+        "Pithapuram Shakti Peetha",
+        "Pada Gaya"
+      ],
+      "deity": "Sri Kukkuteswara Swamy (Lord Shiva) & Sri Puruhutika Devi",
+      "village_or_town": "Pithapuram",
+      "district": "Kakinada",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Pithapuram, Kakinada, Andhra Pradesh",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Kukkuteswara_Swamy_Temple_Pithapuram.jpg/640px-Kukkuteswara_Swamy_Temple_Pithapuram.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Kunti_Madhavswamy_Temple_Koneru_%28Tank%29_in_Pithapuram.jpg/960px-Kunti_Madhavswamy_Temple_Koneru_%28Tank%29_in_Pithapuram.jpg",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details unavailable",
+      "categories": [
+        "shiva",
+        "shakti"
+      ],
+      "coordinates": {
+        "lat": 17.1167,
+        "lon": 82.2533
+      },
+      "managing_authority": "Endowments Department, Andhra Pradesh",
+      "parent_temple_complex_id": "pithapuram-complex",
+      "verification_status": "pending_verification",
+      "verification_note": "Pithapuram complex encompasses both Sri Kukkuteswara Swamy Temple and Sri Puruhutika Devi Temple.",
+      "official_source_url": null,
+      "last_verified_at": "2026-12-01",
+      "description": "Sacred Pada Gaya kshetra featuring the twin shrines of Sri Kukkuteswara Swamy and Sri Puruhutika Devi Shakti Peetha."
+    },
+    {
+      "temple_id": "draksharamam-bhimeswara",
+      "id": "draksharamam-bhimeswara",
+      "official_name": "Sri Bhimeswara Swamy Temple, Draksharamam",
+      "display_name": "Draksharamam Bhimeswara Temple",
+      "name": "Draksharamam Bhimeswara Temple",
+      "aliases": [
+        "Draksharamam Temple",
+        "Bhimeswara Swamy Temple",
+        "Pancharama Kshetra",
+        "Manikyamba Devi"
+      ],
+      "deity": "Sri Bhimeswara Swamy (Lord Shiva) & Sri Manikyamba Devi",
+      "village_or_town": "Draksharamam",
+      "district": "Dr. B. R. Ambedkar Konaseema",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Draksharamam, Dr. B. R. Ambedkar Konaseema, Andhra Pradesh",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Draksharamam_Temple.jpg/640px-Draksharamam_Temple.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Pond_near_the_temple_at_Draksharamam_02.jpg/960px-Pond_near_the_temple_at_Draksharamam_02.jpg",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details unavailable",
+      "categories": [
+        "shiva",
+        "shakti"
+      ],
+      "coordinates": {
+        "lat": 16.7918,
+        "lon": 82.0631
+      },
+      "managing_authority": "Endowments Department, Andhra Pradesh",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": null,
+      "last_verified_at": "2026-12-01",
+      "description": "One of the five Pancharama Kshetras of Lord Shiva and home to Sri Manikyamba Devi Shakti Peetha."
+    },
+    {
+      "temple_id": "ahobilam-nava-narasimha",
+      "id": "ahobilam-nava-narasimha",
+      "official_name": "Sri Lakshmi Narasimha Swamy Temple Complex, Ahobilam",
+      "display_name": "Ahobilam Nava Narasimha Temples",
+      "name": "Ahobilam Nava Narasimha Temples",
+      "aliases": [
+        "Ahobilam Temple",
+        "Nava Narasimha Kshetram",
+        "Lower Ahobilam",
+        "Upper Ahobilam"
+      ],
+      "deity": "Lord Sri Lakshmi Narasimha Swamy (Nava Narasimha Shrines)",
+      "village_or_town": "Ahobilam",
+      "district": "Nandyal",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Ahobilam, Nandyal, Andhra Pradesh",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Ahobilam_temple.jpg/640px-Ahobilam_temple.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Ahobilam_narasimha_swamy_temple.jpg/960px-Ahobilam_narasimha_swamy_temple.jpg",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Ahobilam Mutt)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details unavailable",
+      "categories": [
+        "vishnu"
+      ],
+      "coordinates": {
+        "lat": 15.1333,
+        "lon": 78.7167
+      },
+      "managing_authority": "Sri Ahobila Mutt",
+      "parent_temple_complex_id": "ahobilam-complex",
+      "verification_status": "pending_verification",
+      "verification_note": "Temple complex encompassing nine Nava Narasimha shrines across Lower and Upper Ahobilam.",
+      "official_source_url": null,
+      "last_verified_at": "2026-12-01",
+      "description": "Sacred Nallamala forest temple complex revered for the nine Nava Narasimha shrines."
+    },
+    {
+      "temple_id": "mahanandi-temple",
+      "id": "mahanandi-temple",
+      "official_name": "Sri Mahanandeeswara Swamy Temple, Mahanandi",
+      "display_name": "Mahanandi Temple",
+      "name": "Mahanandi Temple",
+      "aliases": [
+        "Mahanandeeswara Swamy Temple",
+        "Nava Nandi Kshetram",
+        "Mahanandi"
+      ],
+      "deity": "Sri Mahanandeeswara Swamy (Lord Shiva) & Sri Kameswari Devi",
+      "village_or_town": "Mahanandi",
+      "district": "Nandyal",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Mahanandi, Nandyal, Andhra Pradesh",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Mahanandi_Temple.jpg/640px-Mahanandi_Temple.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Mahanandi_Temple_View.jpg/960px-Mahanandi_Temple_View.jpg",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details unavailable",
+      "categories": [
+        "shiva",
+        "shakti"
+      ],
+      "coordinates": {
+        "lat": 15.4714,
+        "lon": 78.6131
+      },
+      "managing_authority": "Endowments Department, Andhra Pradesh",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": null,
+      "last_verified_at": "2026-12-01",
+      "description": "Ancient Shaivite shrine surrounded by perennial freshwater springs in the Nallamala foothills."
+    },
+    {
+      "temple_id": "yaganti-temple",
+      "id": "yaganti-temple",
+      "official_name": "Sri Yaganti Uma Maheswara Swamy Temple, Yaganti",
+      "display_name": "Yaganti Temple",
+      "name": "Yaganti Temple",
+      "aliases": [
+        "Yaganti Uma Maheswara Temple",
+        "Uma Maheswara Swamy Temple",
+        "Yaganti"
+      ],
+      "deity": "Sri Uma Maheswara Swamy (Lord Shiva & Goddess Parvati)",
+      "village_or_town": "Yaganti",
+      "district": "Nandyal",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Yaganti, Nandyal, Andhra Pradesh",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Yaganti_Temple_Pushkarini.jpg/640px-Yaganti_Temple_Pushkarini.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Yaganti_Gopuram.JPG/960px-Yaganti_Gopuram.JPG",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details unavailable",
+      "categories": [
+        "shiva",
+        "shakti"
+      ],
+      "coordinates": {
+        "lat": 15.3514,
+        "lon": 78.1389
+      },
+      "managing_authority": "Endowments Department, Andhra Pradesh",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": null,
+      "last_verified_at": "2026-12-01",
+      "description": "Historic cave and Pushkarini temple dedicated to Lord Shiva and Parvati in a single Ardhanareeswara idol."
+    },
+    {
+      "temple_id": "varaha-lakshmi-narasimha",
+      "id": "varaha-lakshmi-narasimha",
+      "official_name": "Sri Varaha Lakshmi Narasimha Swamy Devasthanam, Simhachalam",
+      "display_name": "Simhachalam Temple",
+      "name": "Simhachalam Temple",
+      "telugu_name": "సింహాచలం వరాహ లక్ష్మీ నరసింహ స్వామి",
+      "hindi_name": "वराह लक्ष्मी नरसिंह मंदिर (सिंहाचलम)",
+      "aliases": [
+        "Varaha Lakshmi Narasimha Temple",
+        "Simhachalam",
+        "Simhadri Appanna"
+      ],
+      "deity": "Lord Sri Varaha Lakshmi Narasimha Swamy (Lord Vishnu)",
+      "village_or_town": "Simhachalam",
+      "district": "Visakhapatnam",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Simhachalam, Visakhapatnam, Andhra Pradesh",
+      "image": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=600&auto=format&fit=crop&q=80",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Simhachalam_temple_from_a_hilltop.jpg/960px-Simhachalam_temple_from_a_hilltop.jpg",
+      "regular_timings": "7:00 AM - 8:30 PM",
+      "timings": "7:00 AM - 8:30 PM",
+      "special_timings": "Nijaroopa Darshan on Akshaya Tritiya",
+      "sevas": [
+        "Nitya Kalyanam",
+        "Chandana Lepana Darshan",
+        "Astottara"
+      ],
+      "sevas_summary": "Nitya Kalyanam, Chandana Lepana Darshan, Astottara",
+      "categories": [
+        "vishnu"
+      ],
+      "coordinates": {
+        "lat": 17.7664,
+        "lon": 83.2506
+      },
+      "managing_authority": "Endowments Department, Andhra Pradesh",
+      "parent_temple_complex_id": null,
+      "verification_status": "verified",
+      "verification_note": null,
+      "official_source_url": "https://simhachalamtemple.org/",
+      "last_verified_at": "2026-12-01",
+      "crowd_level": "Low",
+      "crowd_wait_time": "~30 mins",
+      "free_stay_available": false,
+      "hotel_start_price": 1200,
+      "description": "Ancient hill temple where the Lord is covered in sandalwood paste throughout the year, revealing Nijaroopa Darshan on Akshaya Tritiya."
+    },
+    {
+      "temple_id": "antarvedi-narasimha",
+      "id": "antarvedi-narasimha",
+      "official_name": "Sri Lakshmi Narasimha Swamy Temple, Antarvedi",
+      "display_name": "Antarvedi Lakshmi Narasimha Temple",
+      "name": "Antarvedi Lakshmi Narasimha Temple",
+      "aliases": [
+        "Antarvedi Temple",
+        "Antarvedi Narasimha Swamy"
+      ],
+      "deity": "Sri Lakshmi Narasimha Swamy (Lord Vishnu)",
+      "village_or_town": "Antarvedi",
+      "district": "Dr. B. R. Ambedkar Konaseema",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Antarvedi, Dr. B. R. Ambedkar Konaseema, Andhra Pradesh",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Antarvedi_Temple.jpg/640px-Antarvedi_Temple.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Antarvedi_temple_on_the_banks_of_Godavari_in_Andhra_pradesh.jpg",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details unavailable",
+      "categories": [
+        "vishnu"
+      ],
+      "coordinates": {
+        "lat": 16.3292,
+        "lon": 81.7375
+      },
+      "managing_authority": "Endowments Department, Andhra Pradesh",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": null,
+      "last_verified_at": "2026-12-01",
+      "description": "Coastal shrine at the confluence of the Vasishta Godavari and the Bay of Bengal dedicated to Lord Lakshmi Narasimha Swamy."
+    },
+    {
+      "temple_id": "annavaram-satyanarayana",
+      "id": "annavaram-satyanarayana",
+      "official_name": "Sri Veera Venkata Satyanarayana Swamy Devasthanam, Annavaram",
+      "display_name": "Annavaram Satyanarayana Temple",
+      "name": "Annavaram Satyanarayana Temple",
+      "aliases": [
+        "Annavaram Temple",
+        "Ratnagiri Annavaram",
+        "Satyanarayana Swamy Temple"
+      ],
+      "deity": "Sri Veera Venkata Satyanarayana Swamy (Lord Vishnu)",
+      "village_or_town": "Annavaram",
+      "district": "Kakinada",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Annavaram, Kakinada, Andhra Pradesh",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Annavaram_Temple_Ratnagiri.jpg/640px-Annavaram_Temple_Ratnagiri.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/View_of_Annavaram_temple_complex.jpg/960px-View_of_Annavaram_temple_complex.jpg",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details available at Annavaram Devasthanam",
+      "categories": [
+        "vishnu"
+      ],
+      "coordinates": {
+        "lat": 17.2817,
+        "lon": 82.4044
+      },
+      "managing_authority": "Endowments Department, Andhra Pradesh",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": "https://annavaramdevasthanam.nic.in/",
+      "last_verified_at": "2026-12-01",
+      "description": "Renowned Ratnagiri hill shrine famous for Sri Satyanarayana Swamy Vratham."
+    },
+    {
+      "temple_id": "dwaraka-tirumala",
+      "id": "dwaraka-tirumala",
+      "official_name": "Sri Venkateswara Swamy Devasthanam, Dwaraka Tirumala",
+      "display_name": "Dwaraka Tirumala Temple",
+      "name": "Dwaraka Tirumala Temple",
+      "aliases": [
+        "Chinna Tirupati",
+        "Dwaraka Tirumala",
+        "Venkateswara Swamy Dwaraka Tirumala"
+      ],
+      "deity": "Lord Sri Venkateswara Swamy",
+      "village_or_town": "Dwaraka Tirumala",
+      "district": "Eluru",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Dwaraka Tirumala, Eluru, Andhra Pradesh",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Dwaraka_Tirumala_Temple.jpg/640px-Dwaraka_Tirumala_Temple.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/South_gopuram_of_Dwaraka_Tirumala_temple.jpg/960px-South_gopuram_of_Dwaraka_Tirumala_temple.jpg",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details available at Devasthanam portal",
+      "categories": [
+        "venkateswara",
+        "vishnu"
+      ],
+      "coordinates": {
+        "lat": 16.9506,
+        "lon": 81.2583
+      },
+      "managing_authority": "Endowments Department, Andhra Pradesh",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": "https://dwarakatirumala.org/",
+      "last_verified_at": "2026-12-01",
+      "description": "Popularly known as Chinna Tirupati, dedicated to Lord Venkateswara Swamy in Eluru district."
+    },
+    {
+      "temple_id": "dharmapuri-narasimha",
+      "id": "dharmapuri-narasimha",
+      "official_name": "Sri Lakshmi Narasimha Swamy Devasthanam, Dharmapuri",
+      "display_name": "Dharmapuri Narasimha Temple",
+      "name": "Dharmapuri Narasimha Temple",
+      "aliases": [
+        "Dharmapuri Temple",
+        "Dakshina Kashi Dharmapuri",
+        "Yogananda Narasimha"
+      ],
+      "deity": "Sri Lakshmi Narasimha Swamy (Lord Vishnu)",
+      "village_or_town": "Dharmapuri",
+      "district": "Jagtial",
+      "state": "Telangana",
+      "country": "India",
+      "location": "Dharmapuri, Jagtial, Telangana",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Dharmapuri_Temple_Telangana.jpg/640px-Dharmapuri_Temple_Telangana.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Lakshmi_Narasimha_Swamy_temple%2C_Dharmapuri_Telangana_-_09.jpg/960px-Lakshmi_Narasimha_Swamy_temple%2C_Dharmapuri_Telangana_-_09.jpg",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details unavailable",
+      "categories": [
+        "vishnu"
+      ],
+      "coordinates": {
+        "lat": 18.9522,
+        "lon": 79.0928
+      },
+      "managing_authority": "Endowments Department, Telangana",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": null,
+      "last_verified_at": "2026-12-01",
+      "description": "Ancient Godavari riverside temple dedicated to Sri Lakshmi Narasimha Swamy in Jagtial district."
+    },
+    {
+      "temple_id": "basara-saraswathi",
+      "id": "basara-saraswathi",
+      "official_name": "Sri Gnana Saraswathi Devasthanam, Basara",
+      "display_name": "Basara Saraswathi Temple",
+      "name": "Basara Saraswathi Temple",
+      "aliases": [
+        "Basar Saraswati Temple",
+        "Gnana Saraswathi Temple",
+        "Basara",
+        "Aksharabhyasam Temple"
+      ],
+      "deity": "Goddess Sri Gnana Saraswathi Devi",
+      "village_or_town": "Basara",
+      "district": "Nirmal",
+      "state": "Telangana",
+      "country": "India",
+      "location": "Basara, Nirmal, Telangana",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Basar_Saraswathi_Temple.jpg/640px-Basar_Saraswathi_Temple.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Basara_Temple_view.jpg",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details unavailable",
+      "categories": [
+        "shakti"
+      ],
+      "coordinates": {
+        "lat": 18.8781,
+        "lon": 77.9539
+      },
+      "managing_authority": "Endowments Department, Telangana",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": null,
+      "last_verified_at": "2026-12-01",
+      "description": "Renowned temple of Goddess Saraswathi on the banks of the Godavari river, famous for Aksharabhyasam rituals."
+    },
+    {
+      "temple_id": "komuravelli-mallikarjuna",
+      "id": "komuravelli-mallikarjuna",
+      "official_name": "Sri Mallikarjuna Swamy Devasthanam, Komuravelli",
+      "display_name": "Komuravelli Mallikarjuna Temple",
+      "name": "Komuravelli Mallikarjuna Temple",
+      "aliases": [
+        "Komuravelli Mallanna Temple",
+        "Komuravelli"
+      ],
+      "deity": "Sri Mallikarjuna Swamy (Mallanna / Lord Shiva)",
+      "village_or_town": "Komuravelli",
+      "district": "Siddipet",
+      "state": "Telangana",
+      "country": "India",
+      "location": "Komuravelli, Siddipet, Telangana",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Komuravelli_Mallanna_Temple.jpg/640px-Komuravelli_Mallanna_Temple.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Mallanna_Swamy_temple%2C_Komuravelli_Telangana_-_10.jpg/960px-Mallanna_Swamy_temple%2C_Komuravelli_Telangana_-_10.jpg",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details unavailable",
+      "categories": [
+        "shiva"
+      ],
+      "coordinates": {
+        "lat": 17.9344,
+        "lon": 78.9839
+      },
+      "managing_authority": "Endowments Department, Telangana",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": null,
+      "last_verified_at": "2026-12-01",
+      "description": "Hilltop Shaivite shrine in Siddipet district revered by devotees as Komuravelli Mallanna."
+    },
+    {
+      "temple_id": "ontimitta-kodandarama",
+      "id": "ontimitta-kodandarama",
+      "official_name": "Sri Kodandarama Swamy Temple, Ontimitta",
+      "display_name": "Ontimitta Kodandarama Temple",
+      "name": "Ontimitta Kodandarama Temple",
+      "aliases": [
+        "Vontimitta Temple",
+        "Kodandarama Swamy Temple Ontimitta",
+        "Ontimitta"
+      ],
+      "deity": "Sri Kodandarama Swamy (Lord Rama / Vishnu)",
+      "village_or_town": "Ontimitta",
+      "district": "YSR Kadapa",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Ontimitta, YSR Kadapa, Andhra Pradesh",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Vontimitta_Kodandarama_Swamy_Temple.jpg/640px-Vontimitta_Kodandarama_Swamy_Temple.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/16th_century_Kodandarama_temple%2C_Vontimitta%2C_Andhra_Pradesh_India_-_31.jpg/960px-16th_century_Kodandarama_temple%2C_Vontimitta%2C_Andhra_Pradesh_India_-_31.jpg",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with TTD)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details available at TTD portal",
+      "categories": [
+        "vishnu"
+      ],
+      "coordinates": {
+        "lat": 14.3944,
+        "lon": 79.0264
+      },
+      "managing_authority": "Tirumala Tirupati Devasthanams (TTD)",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": "https://www.tirumala.org/",
+      "last_verified_at": "2026-12-01",
+      "description": "16th-century Vijayanagara-era temple dedicated to Lord Rama, associated with poet Bammera Pothana."
+    },
+    {
+      "temple_id": "kondagattu-anjaneya",
+      "id": "kondagattu-anjaneya",
+      "official_name": "Sri Anjaneya Swamy Devasthanam, Kondagattu",
+      "display_name": "Kondagattu Anjaneya Temple",
+      "name": "Kondagattu Anjaneya Temple",
+      "aliases": [
+        "Kondagattu Hanuman Temple",
+        "Kondagattu",
+        "Anjaneya Swamy Temple"
+      ],
+      "deity": "Sri Anjaneya Swamy (Lord Hanuman)",
+      "village_or_town": "Kondagattu",
+      "district": "Jagtial",
+      "state": "Telangana",
+      "country": "India",
+      "location": "Kondagattu, Jagtial, Telangana",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Kondagattu_Anjaneya_Swamy_Temple.jpg/640px-Kondagattu_Anjaneya_Swamy_Temple.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/KONDAGATTU_ANJANEYA_SWAMI_TEMPLE.jpg/960px-KONDAGATTU_ANJANEYA_SWAMI_TEMPLE.jpg",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details unavailable",
+      "categories": [
+        "hanuman"
+      ],
+      "coordinates": {
+        "lat": 18.6786,
+        "lon": 78.9389
+      },
+      "managing_authority": "Endowments Department, Telangana",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": null,
+      "last_verified_at": "2026-12-01",
+      "description": "Prominent hilltop Hanuman shrine in Jagtial district amidst scenic hills and valleys."
+    },
+    {
+      "temple_id": "vemulawada-rajarajeshwara",
+      "id": "vemulawada-rajarajeshwara",
+      "official_name": "Sri Raja Rajeshwara Swamy Devasthanam, Vemulawada",
+      "display_name": "Vemulawada Rajarajeshwara Temple",
+      "name": "Vemulawada Rajarajeshwara Temple",
+      "aliases": [
+        "Vemulawada Temple",
+        "Dakshina Kashi Vemulawada",
+        "Rajanna Temple"
+      ],
+      "deity": "Sri Raja Rajeshwara Swamy (Lord Shiva)",
+      "village_or_town": "Vemulawada",
+      "district": "Rajanna Sircilla",
+      "state": "Telangana",
+      "country": "India",
+      "location": "Vemulawada, Rajanna Sircilla, Telangana",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Vemulawada_Temple.jpg/640px-Vemulawada_Temple.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Sri_Raja_Rajeshwara_temple.jpg",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details unavailable",
+      "categories": [
+        "shiva"
+      ],
+      "coordinates": {
+        "lat": 18.4686,
+        "lon": 78.8675
+      },
+      "managing_authority": "Endowments Department, Telangana",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": null,
+      "last_verified_at": "2026-12-01",
+      "description": "Historic Shaivite pilgrimage center known as Dakshina Kashi, famous for Kode Mokku offerings."
+    },
+    {
+      "temple_id": "kaleshwaram-temple",
+      "id": "kaleshwaram-temple",
+      "official_name": "Sri Kaleshwara Mukteswara Swamy Temple, Kaleshwaram",
+      "display_name": "Kaleshwaram Temple",
+      "name": "Kaleshwaram Temple",
+      "aliases": [
+        "Kaleshwara Mukteswara Temple",
+        "Trilinga Kshetra Kaleshwaram",
+        "Kaleshwaram"
+      ],
+      "deity": "Sri Kaleshwara & Sri Mukteswara Swamy (Lord Shiva)",
+      "village_or_town": "Kaleshwaram",
+      "district": "Jayashankar Bhupalpally",
+      "state": "Telangana",
+      "country": "India",
+      "location": "Kaleshwaram, Jayashankar Bhupalpally, Telangana",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Kaleshwaram_Temple.jpg/640px-Kaleshwaram_Temple.jpg",
+      "image_url": "",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details unavailable",
+      "categories": [
+        "shiva"
+      ],
+      "coordinates": {
+        "lat": 18.8125,
+        "lon": 79.9036
+      },
+      "managing_authority": "Endowments Department, Telangana",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": null,
+      "last_verified_at": "2026-12-01",
+      "description": "One of the three Trilinga Kshetras featuring two Shiva Lingas on a single pedestal at the Godavari-Pranahita confluence."
+    },
+    {
+      "temple_id": "mangalagiri-narasimha",
+      "id": "mangalagiri-narasimha",
+      "official_name": "Sri Panakala Lakshmi Narasimha Swamy Temple, Mangalagiri",
+      "display_name": "Mangalagiri Narasimha Temple",
+      "name": "Mangalagiri Narasimha Temple",
+      "aliases": [
+        "Panakala Narasimha Swamy Temple",
+        "Mangalagiri Temple",
+        "Panakala Swamy"
+      ],
+      "deity": "Sri Panakala Lakshmi Narasimha Swamy (Lord Vishnu)",
+      "village_or_town": "Mangalagiri",
+      "district": "Guntur",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Mangalagiri, Guntur, Andhra Pradesh",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Mangalagiri_Temple_Gopuram.jpg/640px-Mangalagiri_Temple_Gopuram.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Diguva_mangalagiri_temple_guntur_dist_AP.jpg/960px-Diguva_mangalagiri_temple_guntur_dist_AP.jpg",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details unavailable",
+      "categories": [
+        "vishnu"
+      ],
+      "coordinates": {
+        "lat": 16.4307,
+        "lon": 80.5681
+      },
+      "managing_authority": "Endowments Department, Andhra Pradesh",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": null,
+      "last_verified_at": "2026-12-01",
+      "description": "Hill shrine famous for offering Panakam (jaggery water) to Lord Narasimha and its towering Galigopuram."
+    },
+    {
+      "temple_id": "vedadri-narasimha",
+      "id": "vedadri-narasimha",
+      "official_name": "Sri Yogananda Lakshmi Narasimha Swamy Temple, Vedadri",
+      "display_name": "Vedadri Narasimha Temple",
+      "name": "Vedadri Narasimha Temple",
+      "aliases": [
+        "Vedadri Temple",
+        "Yogananda Narasimha Swamy",
+        "Pancha Narasimha Kshetra"
+      ],
+      "deity": "Sri Yogananda Lakshmi Narasimha Swamy (Lord Vishnu)",
+      "village_or_town": "Vedadri",
+      "district": "NTR",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Vedadri, NTR, Andhra Pradesh",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Vedadri_Temple.jpg/640px-Vedadri_Temple.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Vedadri-Templae_and_River-Krishna.jpg",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details unavailable",
+      "categories": [
+        "vishnu"
+      ],
+      "coordinates": {
+        "lat": 16.7986,
+        "lon": 80.1386
+      },
+      "managing_authority": "Endowments Department, Andhra Pradesh",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": null,
+      "last_verified_at": "2026-12-01",
+      "description": "Pancha Narasimha Kshetra situated on the banks of the Krishna river in NTR district."
+    },
+    {
+      "temple_id": "penuganchiprolu-tirupatamma",
+      "id": "penuganchiprolu-tirupatamma",
+      "official_name": "Sri Tirupatamma Ammavari Devasthanam, Penuganchiprolu",
+      "display_name": "Penuganchiprolu Tirupatamma Temple",
+      "name": "Penuganchiprolu Tirupatamma Temple",
+      "aliases": [
+        "Tirupatamma Temple",
+        "Penuganchiprolu"
+      ],
+      "deity": "Goddess Sri Tirupatamma Ammavaru",
+      "village_or_town": "Penuganchiprolu",
+      "district": "NTR",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Penuganchiprolu, NTR, Andhra Pradesh",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Tirupatamma_Temple_Penuganchiprolu.jpg/640px-Tirupatamma_Temple_Penuganchiprolu.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Galigopuram_of_Penuganchiprolu_Temple_3.jpg/960px-Galigopuram_of_Penuganchiprolu_Temple_3.jpg",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details unavailable",
+      "categories": [
+        "shakti"
+      ],
+      "coordinates": {
+        "lat": 16.8981,
+        "lon": 80.2339
+      },
+      "managing_authority": "Endowments Department, Andhra Pradesh",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": null,
+      "last_verified_at": "2026-12-01",
+      "description": "Revered Goddess temple on the banks of the Munneru river in Penuganchiprolu."
+    },
+    {
+      "temple_id": "kotappakonda-temple",
+      "id": "kotappakonda-temple",
+      "official_name": "Sri Trikoteswara Swamy Temple, Kotappakonda",
+      "display_name": "Kotappakonda Temple",
+      "name": "Kotappakonda Temple",
+      "aliases": [
+        "Trikoteswara Swamy Temple",
+        "Trikutachalam",
+        "Kotappakonda"
+      ],
+      "deity": "Sri Trikoteswara Swamy (Lord Shiva)",
+      "village_or_town": "Kotappakonda",
+      "district": "Palnadu",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Kotappakonda, Palnadu, Andhra Pradesh",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Kotappakonda_Temple.jpg/640px-Kotappakonda_Temple.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Kotappakonda.jpg/960px-Kotappakonda.jpg",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details unavailable",
+      "categories": [
+        "shiva"
+      ],
+      "coordinates": {
+        "lat": 16.1353,
+        "lon": 80.0369
+      },
+      "managing_authority": "Endowments Department, Andhra Pradesh",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": null,
+      "last_verified_at": "2026-12-01",
+      "description": "Hill shrine on Trikutachalam famous for grand Maha Shivaratri celebrations and Prabhalu."
+    },
+    {
+      "temple_id": "pedakakani-malleswara",
+      "id": "pedakakani-malleswara",
+      "official_name": "Sri Malleswara Swamy Temple, Pedakakani",
+      "display_name": "Pedakakani Malleswara Temple",
+      "name": "Pedakakani Malleswara Temple",
+      "aliases": [
+        "Pedakakani Temple",
+        "Bhramaramba Malleswara Swamy Pedakakani",
+        "Pedakakani"
+      ],
+      "deity": "Sri Malleswara Swamy (Lord Shiva) & Sri Bhramaramba Devi",
+      "village_or_town": "Pedakakani",
+      "district": "Guntur",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Pedakakani, Guntur, Andhra Pradesh",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Pedakakani_Temple.jpg/640px-Pedakakani_Temple.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Cemented_relief_of_Lord_Shiva_at_Pedakakani_Temple.jpg/960px-Cemented_relief_of_Lord_Shiva_at_Pedakakani_Temple.jpg",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details unavailable",
+      "categories": [
+        "shiva",
+        "shakti"
+      ],
+      "coordinates": {
+        "lat": 16.3425,
+        "lon": 80.4917
+      },
+      "managing_authority": "Endowments Department, Andhra Pradesh",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": null,
+      "last_verified_at": "2026-12-01",
+      "description": "Historic Shaivite temple near Guntur known for Rahu-Ketu and Nagadosha pujas."
+    },
+    {
+      "temple_id": "mopidevi-subramanya",
+      "id": "mopidevi-subramanya",
+      "official_name": "Sri Subrahmanyeswara Swamy Temple, Mopidevi (if this is the intended temple)",
+      "display_name": "Mopidevi Subramanya Temple",
+      "name": "Mopidevi Subramanya Temple",
+      "aliases": [
+        "Mopidevi Temple",
+        "Subrahmanyeswara Swamy Temple",
+        "Avanigadda Subramanya Temple (needs confirmation)"
+      ],
+      "deity": "Sri Subrahmanyeswara Swamy (Lord Karthikeya)",
+      "village_or_town": "Mopidevi",
+      "district": "Krishna",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Mopidevi, Krishna, Andhra Pradesh",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Mopidevi_Temple.jpg/640px-Mopidevi_Temple.jpg",
+      "image_url": "",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details unavailable",
+      "categories": [
+        "other"
+      ],
+      "coordinates": {
+        "lat": 16.0681,
+        "lon": 80.9258
+      },
+      "managing_authority": "Endowments Department, Andhra Pradesh",
+      "parent_temple_complex_id": null,
+      "verification_status": "needs_confirmation",
+      "verification_note": "Needs confirmation: original 'Avanigadda Subramanya Temple' reference is ambiguous. Mopidevi Subrahmanyeswara Swamy Temple is a separate destination.",
+      "official_source_url": null,
+      "last_verified_at": "2026-12-01",
+      "description": "Revered Subrahmanyeswara Swamy shrine at Mopidevi in Krishna district (flagged for confirmation against Avanigadda reference)."
+    },
+    {
+      "temple_id": "arasavalli-surya",
+      "id": "arasavalli-surya",
+      "official_name": "Sri Suryanarayana Swamy Devasthanam, Arasavalli",
+      "display_name": "Arasavalli Surya Temple",
+      "name": "Arasavalli Surya Temple",
+      "aliases": [
+        "Arasavalli Sun Temple",
+        "Suryanarayana Swamy Temple",
+        "Arasavalli"
+      ],
+      "deity": "Sri Suryanarayana Swamy (Sun God)",
+      "village_or_town": "Arasavalli",
+      "district": "Srikakulam",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Arasavalli, Srikakulam, Andhra Pradesh",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Arasavalli_Sun_Temple.jpg/640px-Arasavalli_Sun_Temple.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Inscriptions_at_Sun_Temple_in_Arasavalli_01.jpg/960px-Inscriptions_at_Sun_Temple_in_Arasavalli_01.jpg",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details unavailable",
+      "categories": [
+        "other"
+      ],
+      "coordinates": {
+        "lat": 18.2892,
+        "lon": 83.9136
+      },
+      "managing_authority": "Endowments Department, Andhra Pradesh",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": null,
+      "last_verified_at": "2026-12-01",
+      "description": "Ancient Sun God temple in Srikakulam where solar rays illuminate the sanctum during Ratha Saptami and equinoxes."
+    },
+    {
+      "temple_id": "lepakshi-veerabhadra",
+      "id": "lepakshi-veerabhadra",
+      "official_name": "Sri Veerabhadra Swamy Temple, Lepakshi",
+      "display_name": "Lepakshi Veerabhadra Temple",
+      "name": "Lepakshi Veerabhadra Temple",
+      "aliases": [
+        "Lepakshi Temple",
+        "Veerabhadra Temple",
+        "Hanging Pillar Temple",
+        "Lepakshi"
+      ],
+      "deity": "Sri Veerabhadra Swamy",
+      "village_or_town": "Lepakshi",
+      "district": "Sri Sathya Sai",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Lepakshi, Sri Sathya Sai, Andhra Pradesh",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Lepakshi_Temple_Vijayanagara.jpg/640px-Lepakshi_Temple_Vijayanagara.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Veerabhadra_Temple_Tower.JPG/960px-Veerabhadra_Temple_Tower.JPG",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with ASI / Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details unavailable",
+      "categories": [
+        "other",
+        "shiva"
+      ],
+      "coordinates": {
+        "lat": 13.8031,
+        "lon": 77.6094
+      },
+      "managing_authority": "Archaeological Survey of India / Endowments AP",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": null,
+      "last_verified_at": "2026-12-01",
+      "description": "16th-century Vijayanagara architectural marvel famed for its hanging pillar, frescoes, and monolithic Nandi."
+    },
+    {
+      "temple_id": "kadiri-narasimha",
+      "id": "kadiri-narasimha",
+      "official_name": "Sri Khadri Lakshmi Narasimha Swamy Temple, Kadiri",
+      "display_name": "Kadiri Narasimha Temple",
+      "name": "Kadiri Narasimha Temple",
+      "aliases": [
+        "Khadri Lakshmi Narasimha Swamy Temple",
+        "Kadiri Temple",
+        "Kadiri"
+      ],
+      "deity": "Sri Khadri Lakshmi Narasimha Swamy (Lord Vishnu)",
+      "village_or_town": "Kadiri",
+      "district": "Sri Sathya Sai",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "location": "Kadiri, Sri Sathya Sai, Andhra Pradesh",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Kadiri_Lakshmi_Narasimha_Swamy_Temple.jpg/640px-Kadiri_Lakshmi_Narasimha_Swamy_Temple.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Temple_Complex_at_Kadiri_Temple.JPG/960px-Temple_Complex_at_Kadiri_Temple.JPG",
+      "regular_timings": null,
+      "timings": "Timings unavailable (verify with Devasthanam)",
+      "special_timings": null,
+      "sevas": [],
+      "sevas_summary": "Seva details unavailable",
+      "categories": [
+        "vishnu"
+      ],
+      "coordinates": {
+        "lat": 14.1131,
+        "lon": 78.1589
+      },
+      "managing_authority": "Endowments Department, Andhra Pradesh",
+      "parent_temple_complex_id": null,
+      "verification_status": "pending_verification",
+      "verification_note": null,
+      "official_source_url": null,
+      "last_verified_at": "2026-12-01",
+      "description": "Ancient Narasimha shrine in Sri Sathya Sai district revered for its swayambhu idol."
+    }
+  ]
+}
